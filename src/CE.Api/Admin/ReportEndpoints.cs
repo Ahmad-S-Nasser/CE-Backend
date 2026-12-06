@@ -12,12 +12,12 @@ namespace CE.Api.Admin;
 public static class ReportEndpoints
 {
     const string Xlsx = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-    record Row(DateOnly Date, string Name, string Company, string Product, string City, string Area, decimal Low, decimal High, DateTime UpdatedAt, bool Stopped)
+    internal record Row(DateOnly Date, string Name, string Company, string Product, string City, string Area, decimal Low, decimal High, DateTime UpdatedAt, bool Stopped, string TradeNameId = "")
     { public decimal Avg => Math.Round((Low + High) / 2, 0); }
 
     static bool Day(string? s, out DateOnly d) => DateOnly.TryParseExact(s, "yyyy-MM-dd", out d);
 
-    static List<Row> Load(IMongoDatabase db, DateOnly from, DateOnly to, string? product, string? governorate, string? producer)
+    internal static List<Row> Load(IMongoDatabase db, DateOnly from, DateOnly to, string? product, string? governorate, string? producer)
     {
         var tns = db.GetCollection<TradeName>("tradeNames").Find(_ => true).ToList().ToDictionary(x => x.Id);
         var prods = db.GetCollection<Product>("products").Find(_ => true).ToList().ToDictionary(x => x.Id);
@@ -33,7 +33,7 @@ public static class ReportEndpoints
                 var pr = prods.GetValueOrDefault(x.t.ProductId);
                 return new Row(x.p.Date, x.t.Name.Ar, prc.GetValueOrDefault(x.t.ProducerId)?.Name.Ar ?? "", pr?.Name.Ar ?? "",
                     gov.GetValueOrDefault(x.p.GovernorateId)?.Name.Ar ?? "", x.p.AreaId is null ? "" : areas.GetValueOrDefault(x.p.AreaId)?.Name.Ar ?? "",
-                    x.p.Low, x.p.High, x.p.UpdatedAt, !x.t.Active || pr is { Active: false });
+                    x.p.Low, x.p.High, x.p.UpdatedAt, !x.t.Active || pr is { Active: false }, x.t.Id);
             })
             .OrderBy(r => r.Date).ThenBy(r => r.Product).ThenBy(r => r.Company).ThenBy(r => r.Name).ThenBy(r => r.City).ThenBy(r => r.Area).ToList();
     }
@@ -54,11 +54,18 @@ public static class ReportEndpoints
         return ws;
     }
 
+    static bool pdfReady;
+    public static void InitPdf()
+    {
+        if (pdfReady) return; pdfReady = true;
+        QuestPDF.Settings.License = LicenseType.Community; // free below the revenue threshold; review before production (README)
+        var font = Path.Combine(AppContext.BaseDirectory, "Fonts", "Alexandria.ttf"); // OFL; system fonts are disabled in QuestPDF, so the report font ships with the app
+        if (File.Exists(font)) { using var fs = File.OpenRead(font); QuestPDF.Drawing.FontManager.RegisterFont(fs); }
+    }
+
     public static void MapAdminReports(this WebApplication app)
     {
-        QuestPDF.Settings.License = LicenseType.Community;
-        var font = Path.Combine(AppContext.BaseDirectory, "Fonts", "Alexandria.ttf"); // OFL; system fonts are disabled in QuestPDF, so the report font ships with the app
-        if (File.Exists(font)) { using var fs = File.OpenRead(font); QuestPDF.Drawing.FontManager.RegisterFont(fs); } // free below the revenue threshold; review before production (README)
+        InitPdf();
         var g = app.MapGroup("/api/admin/reports");
 
         g.MapGet("/daily.xlsx", (IMongoDatabase db, string date, string? product, string? governorate, string? producer) =>
@@ -91,6 +98,33 @@ public static class ReportEndpoints
             }
             ws.Columns().AdjustToContents();
             return Book(wb, $"price-range-{f:yyyy-MM-dd}_{t:yyyy-MM-dd}.xlsx");
+        }).Need("reports");
+
+        // every replaced value: the old values are kept in PriceEntry.Edits and are reportable, not just visible in the history dialog
+        g.MapGet("/revisions.xlsx", (IMongoDatabase db, string from, string to, string? product, string? governorate) =>
+        {
+            if (!Day(from, out var f) || !Day(to, out var t) || t < f || t > PriceEndpoints.Today() || t.DayNumber - f.DayNumber > 366) return Results.BadRequest(new { error = "bad_range" });
+            var meta = Load(db, f, t, product, governorate, null).ToDictionary(r => (r.TradeNameId, r.Date, r.City, r.Area));
+            var users = db.GetCollection<AdminUser>("adminUsers").Find(_ => true).ToList().ToDictionary(u => u.Id, u => u.Name);
+            var govs = db.GetCollection<Governorate>("governorates").Find(_ => true).ToList().ToDictionary(x => x.Id, x => x.Name.Ar);
+            var areas = db.GetCollection<Area>("areas").Find(_ => true).ToList().ToDictionary(x => x.Id, x => x.Name.Ar);
+            var wb = new XLWorkbook(); var ws = Sheet(wb, "تعديلات الأسعار", ["تاريخ السعر", "الاسم التجاري", "المدينة", "المنطقة", "القيمة القديمة (أدنى)", "القيمة القديمة (أعلى)", "تاريخ التعديل", "بواسطة", "القيمة الحالية (أدنى)", "القيمة الحالية (أعلى)", "السعر محذوف"]);
+            var n = 2;
+            foreach (var p in db.GetCollection<PriceEntry>("prices").Find(x => x.Edits.Count > 0).ToList().Where(p => p.Date >= f && p.Date <= t).OrderBy(p => p.Date))
+            {
+                var tn = db.GetCollection<TradeName>("tradeNames").Find(x => x.Id == p.TradeNameId).FirstOrDefault(); if (tn is null) continue;
+                if (!string.IsNullOrEmpty(product) && tn.ProductId != product) continue; if (!string.IsNullOrEmpty(governorate) && p.GovernorateId != governorate) continue;
+                foreach (var e in p.Edits.OrderBy(e => e.At))
+                {
+                    ws.Cell(n, 1).Value = p.Date.ToDateTime(TimeOnly.MinValue); ws.Cell(n, 1).Style.DateFormat.Format = "yyyy-mm-dd";
+                    Text(ws.Cell(n, 2), tn.Name.Ar); Text(ws.Cell(n, 3), govs.GetValueOrDefault(p.GovernorateId) ?? ""); Text(ws.Cell(n, 4), p.AreaId is null ? "" : areas.GetValueOrDefault(p.AreaId) ?? "");
+                    ws.Cell(n, 5).Value = e.Low; ws.Cell(n, 6).Value = e.High; ws.Cell(n, 7).Value = e.At; ws.Cell(n, 7).Style.DateFormat.Format = "yyyy-mm-dd hh:mm";
+                    Text(ws.Cell(n, 8), e.By is null ? "" : users.GetValueOrDefault(e.By) ?? e.By); ws.Cell(n, 9).Value = p.Low; ws.Cell(n, 10).Value = p.High; Text(ws.Cell(n, 11), p.Deleted ? "نعم" : "لا");
+                    n++;
+                }
+            }
+            ws.Columns().AdjustToContents();
+            return Book(wb, $"price-revisions-{f:yyyy-MM-dd}_{t:yyyy-MM-dd}.xlsx");
         }).Need("reports");
 
         g.MapGet("/average.xlsx", (IMongoDatabase db, int year, string? product, int? month) =>

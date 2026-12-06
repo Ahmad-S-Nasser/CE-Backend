@@ -1,3 +1,4 @@
+using CE.Api.Domain;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
@@ -47,7 +48,7 @@ public static class Catalogue
         ("jobApplications", "التوظيف", "طلبات التوظيف", false), ("jobs", "التوظيف", "الوظائف", false),
         ("ads", "الإعلانات", "الإعلانات", false), ("slides", "الموقع", "شرائح الصفحة الرئيسية", false), ("pages", "الموقع", "الصفحات الثابتة", false),
         ("deals", "الصفقات", "الصفقات", false), ("reports", "التقارير", "التقارير", true),
-        ("siteUsers", "عملاء الموقع", "عملاء الموقع", false),
+        ("siteUsers", "عملاء الموقع", "عملاء الموقع", false), ("subscriptions", "عملاء الموقع", "الاشتراكات", false), ("plans", "عملاء الموقع", "الخطط", false), ("subscriptionRequests", "عملاء الموقع", "طلبات الاشتراك", false),
         ("dashboardStats", "إدارة النظام والصلاحيات", "إحصائيات لوحة التحكم", true), ("dashUsers", "إدارة النظام والصلاحيات", "مستخدمو لوحة التحكم", false),
         ("roles", "إدارة النظام والصلاحيات", "الأدوار والصلاحيات", false), ("audit", "إدارة النظام والصلاحيات", "سجل النشاط", true),
     ];
@@ -78,6 +79,11 @@ public static class Passwords
 public class TokenService(IConfiguration cfg)
 {
     public SymmetricSecurityKey Key => new(Encoding.UTF8.GetBytes(cfg["Jwt:Key"] ?? throw new InvalidOperationException("Jwt:Key is not configured")));
+    public string IssueMember(Member m)
+    {
+        var t = new JwtSecurityToken("ce-admin", "ce-member", [new Claim("sub", m.Id)], expires: DateTime.UtcNow.AddDays(7), signingCredentials: new SigningCredentials(Key, SecurityAlgorithms.HmacSha256));
+        return new JwtSecurityTokenHandler().WriteToken(t);
+    }
     public string Issue(AdminUser u)
     {
         var t = new JwtSecurityToken("ce-admin", "ce-admin",

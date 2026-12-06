@@ -3,6 +3,7 @@ using CE.Api.Admin;
 using CE.Api.Data;
 using CE.Api.Domain;
 using CE.Api.Endpoints;
+using CE.Api.Members;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using MongoDB.Driver;
@@ -27,6 +28,17 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
         ValidateIssuer = true, ValidateAudience = true, ValidateLifetime = true, ClockSkew = TimeSpan.FromMinutes(1),
     };
 });
+// members: separate scheme + audience, so an admin token is never a member token and vice versa
+builder.Services.AddAuthentication().AddJwtBearer("Member", o =>
+{
+    o.MapInboundClaims = false;
+    o.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidIssuer = "ce-admin", ValidAudience = "ce-member", IssuerSigningKey = tokens.Key,
+        ValidateIssuer = true, ValidateAudience = true, ValidateLifetime = true, ClockSkew = TimeSpan.FromMinutes(1),
+    };
+});
+builder.Services.AddHostedService<AlertWorker>();
 builder.Services.AddAuthorization();
 builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
     .WithOrigins(builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? ["http://localhost:6017"])
@@ -56,4 +68,6 @@ app.MapAdminAccess();
 app.MapAdminPrices();
 app.MapAdminContent();
 app.MapAdminReports();
+app.MapAdminMembers();
+app.MapMember();
 app.Run();

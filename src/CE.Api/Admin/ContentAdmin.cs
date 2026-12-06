@@ -13,19 +13,19 @@ public static class ContentAdmin
     public static string UploadsPath(IConfiguration cfg, IWebHostEnvironment env) =>
         Path.GetFullPath(cfg["Uploads:Path"] ?? Path.Combine(env.ContentRootPath, "uploads"));
 
-    static string Slugify(string s, string fallback)
+    internal static string Slugify(string s, string fallback)
     {
         var x = Regex.Replace(s.Trim().ToLowerInvariant(), "[^a-z0-9]+", "-").Trim('-');
         return x.Length == 0 ? fallback : x[..Math.Min(x.Length, 60)];
     }
-    static string Short() => Guid.NewGuid().ToString("N")[..6];
+    internal static string Short() => Guid.NewGuid().ToString("N")[..6];
     static string? Need2(string? v, int max, bool required = true) => string.IsNullOrWhiteSpace(v) ? (required ? "required" : null) : v.Length > max ? "too_long" : null;
-    static string? Both(Localized? l, int max, bool required = true) => l is null ? (required ? "required" : null) : Need2(l.Ar, max, required) ?? Need2(l.En, max, required);
+    internal static string? Both(Localized? l, int max, bool required = true) => l is null ? (required ? "required" : null) : Need2(l.Ar, max, required) ?? Need2(l.En, max, required);
     /// <summary>Images and links must be local paths (/uploads/..., /assets/...) or https URLs, never javascript: etc.</summary>
     static string? Url(string? u, bool required = false) => string.IsNullOrWhiteSpace(u) ? (required ? "required" : null)
         : (u.StartsWith('/') && !u.StartsWith("//")) || u.StartsWith("https://") ? null : "bad_url";
 
-    static void Crud<T>(RouteGroupBuilder g, string route, string col, string resource, Func<T, string> getId, Action<T, string> setId,
+    internal static void Crud<T>(RouteGroupBuilder g, string route, string col, string resource, Func<T, string> getId, Action<T, string> setId,
         Func<T, string?> validate, Action<T, IMongoDatabase>? onCreate = null, Action<T, T>? onUpdate = null,
         Func<IEnumerable<T>, IEnumerable<T>>? order = null, bool create = true, bool delete = true, bool invalidate = false)
     {
