@@ -9,6 +9,7 @@ using QuestPDF.Infrastructure;
 
 namespace CE.Api.Members;
 
+public record RegisterBody(string Email, string Name, string? Phone, string? Company, string Password);
 public record MemberLogin(string Email, string Password);
 public record ProfileBody(string Name, string Phone, string Company);
 public record PasswordBody(string Current, string New);
@@ -34,6 +35,18 @@ public static class MemberEndpoints
             db.GetCollection<Member>("members").UpdateOne(x => x.Id == m.Id, Builders<Member>.Update.Set(x => x.LastLoginAt, DateTime.UtcNow));
             return Results.Ok(new { token = tokens.IssueMember(m) });
         }).RequireRateLimiting("login");
+
+        // public sign-up: free account. Paid features still need an admin-activated subscription (payment is offline).
+        g.MapPost("/register", (IMongoDatabase db, TokenService tokens, RegisterBody b) =>
+        {
+            var email = (b.Email ?? "").Trim().ToLowerInvariant();
+            if (email.Length > 160 || !email.Contains('@') || email.Contains(' ') || string.IsNullOrWhiteSpace(b.Name) || b.Name.Length > 120 || (b.Phone ?? "").Length > 30 || (b.Company ?? "").Length > 160) return Results.BadRequest(new { error = "invalid" });
+            if ((b.Password ?? "").Length < 10 || b.Password!.Length > 200) return Results.BadRequest(new { error = "weak_password" });
+            var m = new Member { Id = Guid.NewGuid().ToString("N"), Email = email, Name = b.Name.Trim(), Phone = (b.Phone ?? "").Trim(), Company = (b.Company ?? "").Trim(), PasswordHash = Passwords.Hash(b.Password), CreatedAt = DateTime.UtcNow, LastLoginAt = DateTime.UtcNow };
+            try { db.GetCollection<Member>("members").InsertOne(m); }
+            catch (MongoWriteException e) when (e.WriteError.Category == ServerErrorCategory.DuplicateKey) { return Results.BadRequest(new { error = "email_taken" }); }
+            return Results.Ok(new { token = tokens.IssueMember(m) });
+        }).RequireRateLimiting("register");
 
         g.MapGet("/me", (HttpContext http, IMongoDatabase db) =>
         {
