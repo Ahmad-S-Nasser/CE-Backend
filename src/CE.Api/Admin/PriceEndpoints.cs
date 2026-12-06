@@ -11,6 +11,8 @@ public record UpdateRequest(string TradeNameId, string GovernorateId, string? Ar
 public record CityArea(string GovernorateId, string? AreaId);
 public record BulkRequest(string Date, List<string> SourceIds, List<PriceInput> Items);
 public record RangeBulkRequest(string From, string To, List<string> SourceIds, string OnConflict, List<PriceInput> Items);
+public record DayPrice(string Date, string GovernorateId, string? AreaId, decimal High, decimal Low);
+public record DaysBulkRequest(string TradeNameId, List<string> SourceIds, List<DayPrice> Items);
 public record AddRequest(string ProductId, string ProducerId, List<Localized> Names, List<PriceInput> Cities, List<string> SourceIds, string? Date);
 public record StopRequest(string? From, string? Reason, bool Cascade = true);
 
@@ -251,6 +253,27 @@ public static class PriceEndpoints
             cat.Invalidate();
             http.RequestServices.GetRequiredService<Access>().Audit(user, "price.bulk.range", "prices", null, $"{f:yyyy-MM-dd}..{t:yyyy-MM-dd} items={r.Items.Count} created={c} replaced={rp} skipped={sk}");
             return Results.Ok(new { created = c, replaced = rp, skipped = sk });
+        }).Need("bulkPricing", "manage");
+
+        // one trade name, a different price per day x city ("V2_Bulk_Days"); existing days are replaced (old values kept in the edit log)
+        g.MapPost("/prices/bulk/days", (HttpContext http, IMongoDatabase db, ICatalog cat, DaysBulkRequest r) =>
+        {
+            var (user, _) = http.Ctx();
+            if (r.Items is null || r.Items.Count == 0) return Results.BadRequest(new { error = "empty" });
+            if (r.Items.Count > 2000) return Results.BadRequest(new { error = "bad_range" });
+            if (db.GetCollection<TradeName>("tradeNames").Find(x => x.Id == r.TradeNameId && x.Active).FirstOrDefault() is null) return Results.BadRequest(new { error = "stopped" });
+            var parsed = new List<(DayPrice P, DateOnly D)>();
+            foreach (var i in r.Items)
+            {
+                if (!TryDate(i.Date, out var d) || d > Today()) return Results.BadRequest(new { error = "future_date" });
+                if (Validate(i.High, i.Low, r.SourceIds, db) is { } err) return Results.BadRequest(new { error = err });
+                parsed.Add((i, d));
+            }
+            int c = 0, rp = 0;
+            foreach (var (p, d) in parsed) { var a = Apply(db, new PriceInput(r.TradeNameId, p.GovernorateId, p.AreaId, p.High, p.Low), [d], r.SourceIds, true, user); c += a.Created; rp += a.Replaced; }
+            cat.Invalidate();
+            http.RequestServices.GetRequiredService<Access>().Audit(user, "price.bulk.days", "prices", r.TradeNameId, $"items={r.Items.Count} created={c} replaced={rp}");
+            return Results.Ok(new { created = c, replaced = rp });
         }).Need("bulkPricing", "manage");
 
         // --- stop / reactivate (products, trade names): hidden from selectors + public table, kept in history/reports ---
