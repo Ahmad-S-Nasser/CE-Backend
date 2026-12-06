@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CE.Api/CE.Api.csproj" />
+  </Folder>
+</Solution>
