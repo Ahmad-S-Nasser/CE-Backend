@@ -78,6 +78,8 @@ public static class ContentAdmin
             x => Both(x.Name, 100), onCreate: (x, db) => x.Slug = $"{Slugify(x.Name.En, "cat")}-{Short()}", onUpdate: (x, old) => x.Slug = old.Slug);
         Crud<Ad>(g, "ads", "ads", "ads", x => x.Id, (x, i) => x.Id = i,
             x => (x.Placement is "home" or "news" or "partners" or "producers" ? null : "placement") ?? Url(x.Image, true) ?? Url(x.Url) ?? Need2(x.Alt, 200, false));
+        foreach (var cat in new[] { "producerCategories", "partnerCategories" })
+            Crud<NewsCategory>(g, cat, cat, cat, x => x.Id, (x, i) => x.Id = i, x => Both(x.Name, 100), onCreate: (x, db) => x.Slug = $"{Slugify(x.Name.En, "cat")}-{Short()}", onUpdate: (x, old) => x.Slug = old.Slug);
         Crud<Producer>(g, "producers", "producers", "producers", x => x.Id, (x, i) => x.Id = i,
             x => Both(x.Name, 120) ?? Url(x.LogoUrl), onCreate: (x, db) => x.Slug = $"{Slugify(x.Name.En, "producer")}-{Short()}", onUpdate: (x, old) => x.Slug = old.Slug,
             order: l => l.OrderBy(p => p.Name.Ar), invalidate: true);

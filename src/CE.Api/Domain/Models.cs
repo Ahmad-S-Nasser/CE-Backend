@@ -8,7 +8,7 @@ public class Category { public string Id { get; set; } = ""; public Localized Na
 /// <summary>A product type, e.g. "أسمنت بورتلاندى عادي". Stopped = Active false (hidden from selectors and the public table, kept in history).</summary>
 public class Product { public string Id { get; set; } = ""; public string CategoryId { get; set; } = ""; public Localized Name { get; set; } = new("", ""); public string Slug { get; set; } = ""; public bool Active { get; set; } = true; public DateOnly? StoppedFrom { get; set; } public string? StopReason { get; set; } }
 
-public class Producer { public string Id { get; set; } = ""; public Localized Name { get; set; } = new("", ""); public string Slug { get; set; } = ""; public string? LogoUrl { get; set; } public bool Active { get; set; } = true; }
+public class Producer { public string Id { get; set; } = ""; public Localized Name { get; set; } = new("", ""); public string Slug { get; set; } = ""; public string? LogoUrl { get; set; } public string? CategoryId { get; set; } public bool Active { get; set; } = true; }
 
 public class Governorate { public string Id { get; set; } = ""; public Localized Name { get; set; } = new("", ""); public string Slug { get; set; } = ""; public bool Active { get; set; } = true; }
 
