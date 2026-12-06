@@ -88,6 +88,7 @@ app.MapAdminAccess();
 app.MapAdminPrices();
 app.MapAdminContent();
 app.MapAdminReports();
+app.MapAdminMoreReports();
 app.MapAdminAnalytics();
 app.MapAdminMembers();
 app.MapMember();

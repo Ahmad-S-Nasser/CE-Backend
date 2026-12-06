@@ -15,7 +15,7 @@ public static class ReportEndpoints
     internal record Row(DateOnly Date, string Name, string Company, string Product, string City, string Area, decimal Low, decimal High, DateTime UpdatedAt, bool Stopped, string TradeNameId = "")
     { public decimal Avg => Math.Round((Low + High) / 2, 0); }
 
-    static bool Day(string? s, out DateOnly d) => DateOnly.TryParseExact(s, "yyyy-MM-dd", out d);
+    internal static bool Day(string? s, out DateOnly d) => DateOnly.TryParseExact(s, "yyyy-MM-dd", out d);
 
     internal static List<Row> Load(IMongoDatabase db, DateOnly from, DateOnly to, string? product, string? governorate, string? producer)
     {
@@ -38,15 +38,15 @@ public static class ReportEndpoints
             .OrderBy(r => r.Date).ThenBy(r => r.Product).ThenBy(r => r.Company).ThenBy(r => r.Name).ThenBy(r => r.City).ThenBy(r => r.Area).ToList();
     }
 
-    static IResult Book(XLWorkbook wb, string file)
+    internal static IResult Book(XLWorkbook wb, string file)
     {
         var ms = new MemoryStream(); wb.SaveAs(ms); ms.Position = 0;
         return Results.File(ms, Xlsx, file);
     }
     /// <summary>Cells starting with = + - @ are written as text so a trade name can never run as a formula.</summary>
-    static void Text(IXLCell c, string v) { c.Value = v; c.Style.NumberFormat.Format = "@"; }
+    internal static void Text(IXLCell c, string v) { c.Value = v; c.Style.NumberFormat.Format = "@"; }
 
-    static IXLWorksheet Sheet(XLWorkbook wb, string title, string[] heads)
+    internal static IXLWorksheet Sheet(XLWorkbook wb, string title, string[] heads)
     {
         var ws = wb.AddWorksheet(title); ws.RightToLeft = true;
         for (var i = 0; i < heads.Length; i++) { var c = ws.Cell(1, i + 1); c.Value = heads[i]; c.Style.Font.Bold = true; c.Style.Fill.BackgroundColor = XLColor.FromHtml("#E5FBFF"); }
