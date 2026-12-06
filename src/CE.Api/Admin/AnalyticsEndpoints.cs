@@ -1,4 +1,5 @@
 using CE.Api.Domain;
+using CE.Api.Members;
 using MongoDB.Driver;
 
 namespace CE.Api.Admin;
@@ -37,17 +38,13 @@ public static class AnalyticsEndpoints
     static List<(DateOnly Date, double Avg)> Daily(IEnumerable<D> rows) =>
         rows.GroupBy(r => r.Date).OrderBy(g => g.Key).Select(g => (g.Key, (double)g.Average(r => r.Mid))).ToList();
 
-    public static void MapAdminAnalytics(this WebApplication app)
+    static (DateOnly f, DateOnly t)? Range(string? from, string? to)
     {
-        var g = app.MapGroup("/api/admin/analytics");
+        if (!Day(from, out var f) || !Day(to, out var t) || t < f || t > PriceEndpoints.Today() || t.DayNumber - f.DayNumber > 1100) return null;
+        return (f, t);
+    }
 
-        (DateOnly f, DateOnly t)? Range(string? from, string? to)
-        {
-            if (!Day(from, out var f) || !Day(to, out var t) || t < f || t > PriceEndpoints.Today() || t.DayNumber - f.DayNumber > 1100) return null;
-            return (f, t);
-        }
-
-        g.MapGet("/overview", (IMongoDatabase db, string from, string to, string? productId, string? governorateId) =>
+    static IResult Overview(IMongoDatabase db, string from, string to, string? productId, string? governorateId, bool admin)
         {
             if (Range(from, to) is not { } rg) return Results.BadRequest(new { error = "bad_range" });
             var daily = Daily(Load(db, rg.f, rg.t, N(productId), N(governorateId)));
@@ -93,11 +90,11 @@ public static class AnalyticsEndpoints
                     upDays = cp.Count(c => c > 0), downDays = cp.Count(c => c < 0), flatDays = cp.Count(c => c == 0),
                 },
                 trend = new { slopePerDay = R(slope), slopePerMonth = R(slope * 30), r2 = R(r2), resultStd = R(se), direction = Math.Abs(slope * 30) < 0.005 * my ? "flat" : slope > 0 ? "up" : "down" },
-                forecast, anomalies, seasonality = months,
+                forecast, anomalies = admin ? anomalies : [], seasonality = months,
             });
-        }).Need("analytics");
+        }
 
-        g.MapGet("/regions", (IMongoDatabase db, string from, string to, string productId) =>
+    static IResult Regions(IMongoDatabase db, string from, string to, string productId)
         {
             if (Range(from, to) is not { } rg) return Results.BadRequest(new { error = "bad_range" });
             var rows = Load(db, rg.f, rg.t, productId, null); if (rows.Count == 0) return Results.Ok(new { empty = true });
@@ -110,9 +107,9 @@ public static class AnalyticsEndpoints
                 return new { id = grp.Key, name = govs.GetValueOrDefault(grp.Key)?.Name.Ar ?? grp.Key, avg = R(v.Average()), vsNationalPct = R((v.Average() / nat - 1) * 100), changePct = R((v[^1] / v[0] - 1) * 100), volatilityPct = R(Std(ch)), min = R((double)grp.Min(r => r.Low)), max = R((double)grp.Max(r => r.High)), days = d.Count };
             }).OrderByDescending(x => x.avg).ToList();
             return Results.Ok(new { empty = false, national = R(nat), spread = list.Count > 0 ? R(list.Max(x => x.avg) - list.Min(x => x.avg)) : 0, regions = list });
-        }).Need("analytics");
+        }
 
-        g.MapGet("/producers", (IMongoDatabase db, string from, string to, string productId, string? governorateId) =>
+    static IResult Producers(IMongoDatabase db, string from, string to, string productId, string? governorateId)
         {
             if (Range(from, to) is not { } rg) return Results.BadRequest(new { error = "bad_range" });
             var rows = Load(db, rg.f, rg.t, productId, N(governorateId)); if (rows.Count == 0) return Results.Ok(new { empty = true });
@@ -124,10 +121,9 @@ public static class AnalyticsEndpoints
                 return new { id = grp.Key, name = prods.GetValueOrDefault(grp.Key)?.Name.Ar ?? grp.Key, avg = R(v.Average()), vsMarketPct = R((v.Average() / mkt - 1) * 100), changePct = R((v[^1] / v[0] - 1) * 100), min = R((double)grp.Min(r => r.Low)), max = R((double)grp.Max(r => r.High)), days = d.Count };
             }).OrderBy(x => x.avg).Select((x, i) => new { rank = i + 1, x.id, x.name, x.avg, x.vsMarketPct, x.changePct, x.min, x.max, x.days }).ToList();
             return Results.Ok(new { empty = false, market = R(mkt), producers = list });
-        }).Need("analytics");
+        }
 
-        // Pearson correlation of products' daily average prices over the days both have a price
-        g.MapGet("/correlation", (IMongoDatabase db, string from, string to, string? governorateId) =>
+    static IResult Correlation(IMongoDatabase db, string from, string to, string? governorateId)
         {
             if (Range(from, to) is not { } rg) return Results.BadRequest(new { error = "bad_range" });
             var rows = Load(db, rg.f, rg.t, null, N(governorateId));
@@ -139,7 +135,30 @@ public static class AnalyticsEndpoints
                 return new { r = a.p.Id == b.p.Id ? (double?)1 : Corr(common.Select(k => a.d[k]).ToList(), common.Select(k => b.d[k]).ToList()), n = common.Count };
             }).ToList()).ToList();
             return Results.Ok(new { products = by.Select(x => new { x.p.Id, name = x.p.Name.Ar }), matrix });
-        }).Need("analytics");
+        }
+
+    /// <summary>Member version (subscribers only): same statistics minus the admin-only data-entry anomaly list.</summary>
+    public static void MapMemberAnalytics(this RouteGroupBuilder g)
+    {
+        g.MapGet("/analytics/overview", (IMongoDatabase db, string from, string to, string? productId, string? governorateId) => Overview(db, from, to, productId, governorateId, false)).NeedMember(true);
+        g.MapGet("/analytics/regions", (IMongoDatabase db, string from, string to, string productId) => Regions(db, from, to, productId)).NeedMember(true);
+        g.MapGet("/analytics/producers", (IMongoDatabase db, string from, string to, string productId, string? governorateId) => Producers(db, from, to, productId, governorateId)).NeedMember(true);
+        g.MapGet("/analytics/correlation", (IMongoDatabase db, string from, string to, string? governorateId) => Correlation(db, from, to, governorateId)).NeedMember(true);
+    }
+
+    public static void MapAdminAnalytics(this WebApplication app)
+    {
+        var g = app.MapGroup("/api/admin/analytics");
+
+
+
+
+        // Pearson correlation of products' daily average prices over the days both have a price
+
+        g.MapGet("/overview", (IMongoDatabase db, string from, string to, string? productId, string? governorateId) => Overview(db, from, to, productId, governorateId, true)).Need("analytics");
+        g.MapGet("/regions", (IMongoDatabase db, string from, string to, string productId) => Regions(db, from, to, productId)).Need("analytics");
+        g.MapGet("/producers", (IMongoDatabase db, string from, string to, string productId, string? governorateId) => Producers(db, from, to, productId, governorateId)).Need("analytics");
+        g.MapGet("/correlation", (IMongoDatabase db, string from, string to, string? governorateId) => Correlation(db, from, to, governorateId)).Need("analytics");
 
         // data health: is the price table complete and fresh?
         g.MapGet("/health", (IMongoDatabase db) =>

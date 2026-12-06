@@ -140,6 +140,8 @@ public static class MemberEndpoints
                 return Results.File(ms, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", name + ".xlsx");
             }).NeedMember(true);
 
+        g.MapMemberAnalytics();
+
         // ---- alerts ----
         string? CheckAlert(AlertBody b) =>
             !Kinds.Contains(b.Kind) ? "invalid" : b.Channel is not ("app" or "email" or "whatsapp") ? "invalid"
