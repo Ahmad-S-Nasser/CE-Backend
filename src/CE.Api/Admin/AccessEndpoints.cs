@@ -139,6 +139,31 @@ public static class AccessEndpoints
             return Results.Ok();
         }).Need("slides", "manage");
 
+        // --- products: create + rename (stop/reactivate lives in PriceEndpoints with the trade-name cascade) ---
+        g.MapPost("/products", (HttpContext http, IMongoDatabase db, ICatalog cat, NamedRequest r) =>
+        {
+            var (u, _) = http.Ctx();
+            if (string.IsNullOrWhiteSpace(r.Name?.Ar) || string.IsNullOrWhiteSpace(r.Name.En)) return Results.BadRequest(new { error = "name_required" });
+            var category = db.GetCollection<Category>("categories").Find(x => x.Active).FirstOrDefault(); // cement is the only category in this phase
+            if (category is null) return Results.BadRequest(new { error = "invalid" });
+            var slug = Slug(r.Name.En); if (slug.Length == 0) slug = "product";
+            if (db.GetCollection<Product>("products").Find(x => x.Slug == slug).Any()) slug += "-" + Guid.NewGuid().ToString("N")[..4];
+            var p = new Product { Id = Guid.NewGuid().ToString("N"), CategoryId = category.Id, Name = r.Name, Slug = slug };
+            db.GetCollection<Product>("products").InsertOne(p); cat.Invalidate();
+            http.RequestServices.GetRequiredService<Access>().Audit(u, "products.create", "products", p.Id, r.Name.Ar);
+            return Results.Ok(new { id = p.Id });
+        }).Need("products", "manage");
+        g.MapPut("/products/{id}", (HttpContext http, IMongoDatabase db, ICatalog cat, string id, NamedRequest r) =>
+        {
+            var (u, _) = http.Ctx();
+            if (string.IsNullOrWhiteSpace(r.Name?.Ar) || string.IsNullOrWhiteSpace(r.Name.En)) return Results.BadRequest(new { error = "name_required" });
+            // the slug (public URL) is kept on rename so existing links and search results do not break
+            if (db.GetCollection<Product>("products").UpdateOne(x => x.Id == id, Builders<Product>.Update.Set(x => x.Name, r.Name)).MatchedCount == 0) return Results.NotFound();
+            cat.Invalidate();
+            http.RequestServices.GetRequiredService<Access>().Audit(u, "products.update", "products", id, r.Name.Ar);
+            return Results.Ok();
+        }).Need("products", "manage");
+
         // --- cities / areas / sources: create, rename, stop-reactivate ---
         Crud<Governorate>(g, "cities", "governorates", "cities", (n, r) => new Governorate { Id = Guid.NewGuid().ToString("N"), Name = r.Name, Slug = Slug(r.Name.En), Active = true }, (x, r) => { x.Name = r.Name; });
         Crud<Area>(g, "areas", "areas", "areas", (n, r) => new Area { Id = Guid.NewGuid().ToString("N"), GovernorateId = r.GovernorateId ?? "", Name = r.Name }, (x, r) => { x.Name = r.Name; if (r.GovernorateId is not null) x.GovernorateId = r.GovernorateId; });
