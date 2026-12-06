@@ -8,6 +8,18 @@ namespace CE.Api.Admin;
 /// Set ADMIN_BOOTSTRAP_EMAIL / ADMIN_BOOTSTRAP_PASSWORD to choose them.</summary>
 public static class AdminSeed
 {
+    /// <summary>Production: no sample data and no dev account. The first super admin is created only when ADMIN_BOOTSTRAP_EMAIL and ADMIN_BOOTSTRAP_PASSWORD are set (the password must pass the policy and is never logged).</summary>
+    public static void Production(IMongoDatabase db, ILogger log)
+    {
+        var users = db.GetCollection<AdminUser>("adminUsers");
+        if (users.CountDocuments(_ => true) > 0) return;
+        var email = (Environment.GetEnvironmentVariable("ADMIN_BOOTSTRAP_EMAIL") ?? "").Trim().ToLowerInvariant();
+        var pw = Environment.GetEnvironmentVariable("ADMIN_BOOTSTRAP_PASSWORD");
+        if (!email.Contains('@') || CE.Api.Security.PasswordPolicy.Check(pw, email) is not null) { log.LogError("No admin exists. Set ADMIN_BOOTSTRAP_EMAIL and a strong ADMIN_BOOTSTRAP_PASSWORD (12+ characters) for the first start."); return; }
+        users.InsertOne(new AdminUser { Id = Guid.NewGuid().ToString("N"), Email = email, Name = "مشرف عام", RoleId = "super", PasswordHash = Passwords.Hash(pw!) });
+        log.LogWarning("First super admin created for {Email}. Remove ADMIN_BOOTSTRAP_PASSWORD from the environment now.", email);
+    }
+
     public static void Run(IMongoDatabase db, ILogger log)
     {
         if (db.GetCollection<Source>("sources").CountDocuments(_ => true) == 0)

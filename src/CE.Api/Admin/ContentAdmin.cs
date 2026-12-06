@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using CE.Api.Data;
 using CE.Api.Domain;
+using CE.Api.Security;
 using Microsoft.Extensions.FileProviders;
 using MongoDB.Driver;
 
@@ -72,8 +73,8 @@ public static class ContentAdmin
 
         Crud<Article>(g, "news", "articles", "news", x => x.Id, (x, i) => x.Id = i,
             x => Both(x.Title, 200) ?? Both(x.Body, 50_000, false) ?? Need2(x.CategoryId, 40) ?? Url(x.Image),
-            onCreate: (x, db) => { x.Slug = $"{Slugify(x.Title.En, "news")}-{Short()}"; if (x.PublishedAt == default) x.PublishedAt = DateTime.UtcNow; },
-            onUpdate: (x, old) => x.Slug = old.Slug, order: l => l.OrderByDescending(a => a.PublishedAt));
+            onCreate: (x, db) => { x.Slug = $"{Slugify(x.Title.En, "news")}-{Short()}"; if (x.PublishedAt == default) x.PublishedAt = DateTime.UtcNow; x.Body = Rich.Clean(x.Body); },
+            onUpdate: (x, old) => { x.Slug = old.Slug; x.Body = Rich.Clean(x.Body); }, order: l => l.OrderByDescending(a => a.PublishedAt));
         Crud<NewsCategory>(g, "newsCategories", "newsCategories", "newsCategories", x => x.Id, (x, i) => x.Id = i,
             x => Both(x.Name, 100), onCreate: (x, db) => x.Slug = $"{Slugify(x.Name.En, "cat")}-{Short()}", onUpdate: (x, old) => x.Slug = old.Slug);
         Crud<Ad>(g, "ads", "ads", "ads", x => x.Id, (x, i) => x.Id = i,
@@ -86,12 +87,12 @@ public static class ContentAdmin
         Crud<Partner>(g, "partners", "partners", "partners", x => x.Id, (x, i) => x.Id = i,
             x => Both(x.Name, 120) ?? Url(x.Logo) ?? Url(x.Url), onCreate: (x, db) => x.Slug = $"{Slugify(x.Name.En, "partner")}-{Short()}", onUpdate: (x, old) => x.Slug = old.Slug);
         Crud<Job>(g, "jobs", "jobs", "jobs", x => x.Id, (x, i) => x.Id = i,
-            x => Both(x.Title, 160) ?? Both(x.Description, 10_000, false) ?? Need2(x.Location, 120, false),
-            onCreate: (x, db) => { x.Slug = $"{Slugify(x.Title.En, "job")}-{Short()}"; x.PostedAt = DateTime.UtcNow; }, onUpdate: (x, old) => { x.Slug = old.Slug; x.PostedAt = old.PostedAt; },
+            x => Both(x.Title, 160) ?? Both(x.Description, 40_000, false) ?? Need2(x.Location, 120, false),
+            onCreate: (x, db) => { x.Slug = $"{Slugify(x.Title.En, "job")}-{Short()}"; x.PostedAt = DateTime.UtcNow; x.Description = Rich.Clean(x.Description); }, onUpdate: (x, old) => { x.Slug = old.Slug; x.PostedAt = old.PostedAt; x.Description = Rich.Clean(x.Description); },
             order: l => l.OrderByDescending(j => j.PostedAt));
         // static pages: edit only (about / vision / disclaimer exist from the seed)
         Crud<SitePage>(g, "pages", "pages", "pages", x => x.Id, (x, i) => x.Id = i,
-            x => Both(x.Title, 160) ?? Both(x.Body, 100_000, false), onUpdate: (x, old) => x.Slug = old.Slug, create: false, delete: false);
+            x => Both(x.Title, 160) ?? Both(x.Body, 100_000, false), onUpdate: (x, old) => { x.Slug = old.Slug; x.Body = Rich.Clean(x.Body); }, create: false, delete: false);
 
         g.MapPut("/deals/{id}/status", (HttpContext http, IMongoDatabase db, string id, StatusBody b) =>
         {

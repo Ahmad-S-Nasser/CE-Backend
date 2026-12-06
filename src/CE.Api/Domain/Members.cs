@@ -7,6 +7,7 @@ public class Member
     public string Phone { get; set; } = ""; public string Company { get; set; } = ""; public string Notes { get; set; } = "";
     public string PasswordHash { get; set; } = ""; public bool Active { get; set; } = true;
     public DateTime CreatedAt { get; set; } public DateTime? LastLoginAt { get; set; }
+    public int Failed { get; set; } public DateTime? LockedUntil { get; set; } public int TokenVersion { get; set; }
 }
 
 /// <summary>A paid period activated by an admin after offline payment. Access = Start..End inclusive, not cancelled.</summary>

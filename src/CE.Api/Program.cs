@@ -4,6 +4,7 @@ using CE.Api.Data;
 using CE.Api.Domain;
 using CE.Api.Endpoints;
 using CE.Api.Members;
+using CE.Api.Security;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using MongoDB.Driver;
@@ -34,7 +35,7 @@ builder.Services.AddAuthentication().AddJwtBearer("Member", o =>
     o.MapInboundClaims = false;
     o.TokenValidationParameters = new TokenValidationParameters
     {
-        ValidIssuer = "ce-admin", ValidAudience = "ce-member", IssuerSigningKey = tokens.Key,
+        ValidIssuer = "ce-admin", ValidAudience = "ce-member", IssuerSigningKey = tokens.MemberKey,
         ValidateIssuer = true, ValidateAudience = true, ValidateLifetime = true, ClockSkew = TimeSpan.FromMinutes(1),
     };
 });
@@ -42,7 +43,13 @@ builder.Services.AddHostedService<AlertWorker>();
 builder.Services.AddAuthorization();
 builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
     .WithOrigins(builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? ["http://localhost:6017"])
-    .AllowAnyHeader().AllowAnyMethod()));
+    .WithHeaders("content-type", "authorization", "x-requested-with").WithMethods("GET", "POST", "PUT", "DELETE")));
+// behind a reverse proxy / the Next server the real client address arrives in X-Forwarded-For; only trusted when Proxy:Trust is true (the API must then be reachable only from that proxy)
+builder.Services.Configure<Microsoft.AspNetCore.Builder.ForwardedHeadersOptions>(o =>
+{
+    o.ForwardedHeaders = Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedFor | Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto;
+    o.ForwardLimit = 1; o.KnownNetworks.Clear(); o.KnownProxies.Clear();
+});
 builder.Services.AddRateLimiter(o =>
 {
     o.RejectionStatusCode = 429;
@@ -52,11 +59,23 @@ builder.Services.AddRateLimiter(o =>
 });
 
 var app = builder.Build();
+StartupChecks.Run(app); // production refuses to start with dev keys, open Mongo or wildcard hosts
 if (app.Environment.IsDevelopment())
 {
     Seed.Run(db);
     AdminSeed.Run(db, app.Logger);
 }
+else
+{
+    AdminSeed.Production(db, app.Logger); // first super admin only from ADMIN_BOOTSTRAP_* environment variables
+    app.UseExceptionHandler(e => e.Run(async c => { c.Response.StatusCode = 500; await c.Response.WriteAsJsonAsync(new { error = "server_error" }); }));
+    app.UseHsts();
+    app.UseHttpsRedirection();
+}
+if (app.Configuration.GetValue<bool>("Proxy:Trust")) app.UseForwardedHeaders();
+app.UseSecurityHeaders();
+app.UseAdminIpGate();
+Indexes.Ensure(db);
 app.UseUploads();
 app.UseCors();
 app.UseRateLimiter();

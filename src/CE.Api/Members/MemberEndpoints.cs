@@ -2,6 +2,7 @@ using System.Text;
 using ClosedXML.Excel;
 using CE.Api.Admin;
 using CE.Api.Domain;
+using CE.Api.Security;
 using MongoDB.Driver;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
@@ -29,10 +30,14 @@ public static class MemberEndpoints
         g.MapPost("/login", (IMongoDatabase db, TokenService tokens, MemberLogin r) =>
         {
             var email = (r.Email ?? "").Trim().ToLowerInvariant();
-            var m = db.GetCollection<Member>("members").Find(x => x.Email == email).FirstOrDefault();
-            // same answer for unknown email, wrong password and disabled account
-            if (m is null || !m.Active || string.IsNullOrEmpty(r.Password) || !Passwords.Verify(r.Password, m.PasswordHash)) return Results.Json(new { error = "invalid_credentials" }, statusCode: 401);
-            db.GetCollection<Member>("members").UpdateOne(x => x.Id == m.Id, Builders<Member>.Update.Set(x => x.LastLoginAt, DateTime.UtcNow));
+            var col = db.GetCollection<Member>("members");
+            var m = col.Find(x => x.Email == email).FirstOrDefault();
+            // same answer for unknown email, wrong password, disabled and locked account
+            var bad = Results.Json(new { error = "invalid_credentials" }, statusCode: 401);
+            if (m is null || !m.Active || Lockout.IsLocked(m.LockedUntil) || string.IsNullOrEmpty(r.Password)) { Lockout.Burn(r.Password); return bad; }
+            if (!Passwords.Verify(r.Password, m.PasswordHash)) { LockoutStore.Fail(col, m.Id, x => x.Failed); return bad; }
+            LockoutStore.Reset(col, m.Id);
+            col.UpdateOne(x => x.Id == m.Id, Builders<Member>.Update.Set(x => x.LastLoginAt, DateTime.UtcNow));
             return Results.Ok(new { token = tokens.IssueMember(m) });
         }).RequireRateLimiting("login");
 
@@ -41,12 +46,20 @@ public static class MemberEndpoints
         {
             var email = (b.Email ?? "").Trim().ToLowerInvariant();
             if (email.Length > 160 || !email.Contains('@') || email.Contains(' ') || string.IsNullOrWhiteSpace(b.Name) || b.Name.Length > 120 || (b.Phone ?? "").Length > 30 || (b.Company ?? "").Length > 160) return Results.BadRequest(new { error = "invalid" });
-            if ((b.Password ?? "").Length < 10 || b.Password!.Length > 200) return Results.BadRequest(new { error = "weak_password" });
+            if (PasswordPolicy.Check(b.Password, email) is { } pe) return Results.BadRequest(new { error = pe });
             var m = new Member { Id = Guid.NewGuid().ToString("N"), Email = email, Name = b.Name.Trim(), Phone = (b.Phone ?? "").Trim(), Company = (b.Company ?? "").Trim(), PasswordHash = Passwords.Hash(b.Password), CreatedAt = DateTime.UtcNow, LastLoginAt = DateTime.UtcNow };
             try { db.GetCollection<Member>("members").InsertOne(m); }
             catch (MongoWriteException e) when (e.WriteError.Category == ServerErrorCategory.DuplicateKey) { return Results.BadRequest(new { error = "email_taken" }); }
             return Results.Ok(new { token = tokens.IssueMember(m) });
         }).RequireRateLimiting("register");
+
+        // server-side sign-out: the session version changes, so the token stops working on every device
+        g.MapPost("/logout", (HttpContext http, IMongoDatabase db) =>
+        {
+            var (m, _) = http.Who();
+            LockoutStore.Revoke(db.GetCollection<Member>("members"), m.Id);
+            return Results.Ok();
+        }).NeedMember();
 
         g.MapGet("/me", (HttpContext http, IMongoDatabase db) =>
         {
@@ -62,13 +75,15 @@ public static class MemberEndpoints
             return Results.Ok();
         }).NeedMember();
 
-        g.MapPost("/password", (HttpContext http, IMongoDatabase db, PasswordBody b) =>
+        g.MapPost("/password", (HttpContext http, IMongoDatabase db, TokenService tokens, PasswordBody b) =>
         {
             var (m, _) = http.Who();
             if (!Passwords.Verify(b.Current ?? "", m.PasswordHash)) return Results.BadRequest(new { error = "wrong_password" });
-            if ((b.New ?? "").Length < 10) return Results.BadRequest(new { error = "weak_password" });
-            db.GetCollection<Member>("members").UpdateOne(x => x.Id == m.Id, Builders<Member>.Update.Set(x => x.PasswordHash, Passwords.Hash(b.New)));
-            return Results.Ok();
+            if (PasswordPolicy.Check(b.New, m.Email) is { } pe) return Results.BadRequest(new { error = pe });
+            var col = db.GetCollection<Member>("members");
+            col.UpdateOne(x => x.Id == m.Id, Builders<Member>.Update.Set(x => x.PasswordHash, Passwords.Hash(b.New)));
+            LockoutStore.Revoke(col, m.Id); // every other device is signed out; this one gets a fresh token
+            return Results.Ok(new { token = tokens.IssueMember(col.Find(x => x.Id == m.Id).First()) });
         }).NeedMember().RequireRateLimiting("login");
 
         g.MapPost("/renewal", (HttpContext http, IMongoDatabase db, RenewalBody b) =>

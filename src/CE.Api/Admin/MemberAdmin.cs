@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using CE.Api.Domain;
+using CE.Api.Security;
 using CE.Api.Members;
 using MongoDB.Driver;
 
@@ -36,7 +37,7 @@ public static class MemberAdmin
         {
             var (u, _) = http.Ctx(); var email = (b.Email ?? "").Trim().ToLowerInvariant();
             if (!Mail(email) || string.IsNullOrWhiteSpace(b.Name) || b.Name.Length > 120 || (b.Phone ?? "").Length > 30 || (b.Company ?? "").Length > 160 || (b.Notes ?? "").Length > 1000) return Results.BadRequest(new { error = "invalid" });
-            if (b.Password is { Length: > 0 and < 10 }) return Results.BadRequest(new { error = "weak_password" });
+            if (!string.IsNullOrEmpty(b.Password) && PasswordPolicy.Check(b.Password, email) is { } pe) return Results.BadRequest(new { error = pe });
             var pw = string.IsNullOrEmpty(b.Password) ? NewPassword() : b.Password;
             var m = new Member { Id = Guid.NewGuid().ToString("N"), Email = email, Name = b.Name.Trim(), Phone = (b.Phone ?? "").Trim(), Company = (b.Company ?? "").Trim(), Notes = (b.Notes ?? "").Trim(), PasswordHash = Passwords.Hash(pw), CreatedAt = DateTime.UtcNow };
             try { db.GetCollection<Member>("members").InsertOne(m); } catch (MongoWriteException e) when (e.WriteError.Category == ServerErrorCategory.DuplicateKey) { return Results.BadRequest(new { error = "email_taken" }); }
@@ -62,7 +63,7 @@ public static class MemberAdmin
             g.MapPost($"/members/{{id}}/{verb}", (HttpContext http, IMongoDatabase db, string id) =>
             {
                 var (u, _) = http.Ctx();
-                if (db.GetCollection<Member>("members").UpdateOne(m => m.Id == id, Builders<Member>.Update.Set(m => m.Active, active)).MatchedCount == 0) return Results.NotFound();
+                if (db.GetCollection<Member>("members").UpdateOne(m => m.Id == id, Builders<Member>.Update.Set(m => m.Active, active).Inc(m => m.TokenVersion, 1)).MatchedCount == 0) return Results.NotFound();
                 http.RequestServices.GetRequiredService<Access>().Audit(u, $"member.{verb}", "member", id);
                 return Results.Ok();
             }).Need("siteUsers", "manage");
@@ -70,7 +71,7 @@ public static class MemberAdmin
         g.MapPost("/members/{id}/reset-password", (HttpContext http, IMongoDatabase db, string id) =>
         {
             var (u, _) = http.Ctx(); var pw = NewPassword();
-            if (db.GetCollection<Member>("members").UpdateOne(m => m.Id == id, Builders<Member>.Update.Set(m => m.PasswordHash, Passwords.Hash(pw))).MatchedCount == 0) return Results.NotFound();
+            if (db.GetCollection<Member>("members").UpdateOne(m => m.Id == id, Builders<Member>.Update.Set(m => m.PasswordHash, Passwords.Hash(pw)).Set(m => m.Failed, 0).Set(m => m.LockedUntil, null).Inc(m => m.TokenVersion, 1)).MatchedCount == 0) return Results.NotFound();
             http.RequestServices.GetRequiredService<Access>().Audit(u, "member.resetPassword", "member", id);
             return Results.Ok(new { password = pw });
         }).Need("siteUsers", "manage");

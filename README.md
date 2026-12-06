@@ -10,10 +10,31 @@ C# / .NET 10 API for Cement Egypt. MongoDB storage. Public read API + admin API.
    Never commit credentials.
 
 ## Configuration
-`Mongo:ConnectionString`, `Mongo:Database`, `Cors:Origins`, `Jwt:Key` (dev key lives in `appsettings.Development.json`; production must supply it from environment/secret store).
+| Key | Dev | Production |
+|---|---|---|
+| `Mongo:ConnectionString` / `Mongo:Database` | local, no auth | **must carry credentials** (`mongodb://app:***@host/db?tls=true`), from environment/secret store |
+| `Jwt:Key` | in `appsettings.Development.json` | random secret, 32+ bytes |
+| `Jwt:MemberKey` | derived from `Jwt:Key` | **different** random secret, 32+ bytes (admin and member tokens use separate keys) |
+| `Cors:Origins` | `http://localhost:6017` | https origins only |
+| `AllowedHosts` | `localhost` | real host names, not `*` |
+| `Proxy:Trust` | false | `true` when the API sits behind Next/a reverse proxy and is reachable **only** from it (client IP comes from `X-Forwarded-For`; needed for rate limits, lockout logs and the IP allow-list) |
+| `Admin:AllowedIps` | empty (no limit) | optional list of addresses/CIDR ranges allowed to reach `/api/admin/*` |
+| `ADMIN_BOOTSTRAP_EMAIL` / `ADMIN_BOOTSTRAP_PASSWORD` | optional | first start only, creates the first super admin (12+ chars); remove afterwards |
 
-## Production checklist (not done yet)
-MongoDB auth + network limits + TLS + backups; real `Jwt:Key`; HTTPS only; remove Development seeding.
+Use environment variables with the `__` form, e.g. `Jwt__Key`, `Mongo__ConnectionString`, `Cors__Origins__0`.
+In Production the API **refuses to start** with the dev key, a missing member key, Mongo without credentials, http origins or `AllowedHosts=*`.
+
+## Security (done)
+- Passwords: one policy everywhere (12-200 chars, not trivial, not the email), PBKDF2-SHA256 210k.
+- Lockout: 5 wrong passwords lock an account for 15 minutes (admin and member). The answer stays the generic 401, so it reveals nothing. IP rate limits also apply.
+- Sessions: admin token 4 h; every account has a session version. A new password, deactivation or sign-out bumps it and kills the open tokens on all devices (checked on every request).
+- Rich text: long texts (news, static pages, jobs) are HTML. The server cleans it on every save with an allow-list sanitizer (no scripts, handlers, styles, iframes, `javascript:` links; images only from /uploads or https). The site renders only that cleaned HTML.
+- API response headers (nosniff, no framing, CSP `default-src 'none'`, no-store for `/api`); HSTS + HTTPS redirect and a JSON error handler outside Development.
+- Indexes: unique emails (admin users, members) enforced by Mongo.
+- Dev data and the dev admin are seeded **only** in Development.
+
+## Still to do before go-live
+MongoDB auth/TLS/network limits/backups (infrastructure), email verification and password reset (needs an email provider), optional 2FA for admins, alert delivery provider, QuestPDF licence check, hosting config (TLS reverse proxy).
 
 ## Layout
 - `Domain/` models · `Data/` catalog cache + seed

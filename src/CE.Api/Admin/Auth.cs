@@ -1,4 +1,5 @@
 using CE.Api.Domain;
+using CE.Api.Security;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
@@ -22,6 +23,8 @@ public class AdminUser
 {
     public string Id { get; set; } = ""; public string Email { get; set; } = ""; public string Name { get; set; } = "";
     public string PasswordHash { get; set; } = ""; public string RoleId { get; set; } = ""; public bool Active { get; set; } = true;
+    /// <summary>Consecutive wrong passwords / lock end / session version (bumping it signs every open session out).</summary>
+    public int Failed { get; set; } public DateTime? LockedUntil { get; set; } public int TokenVersion { get; set; }
 }
 
 public class AuditEntry
@@ -79,15 +82,17 @@ public static class Passwords
 public class TokenService(IConfiguration cfg)
 {
     public SymmetricSecurityKey Key => new(Encoding.UTF8.GetBytes(cfg["Jwt:Key"] ?? throw new InvalidOperationException("Jwt:Key is not configured")));
+    /// <summary>Members are signed with their own key (Jwt:MemberKey). In development, when it is not set, it is derived from Jwt:Key.</summary>
+    public SymmetricSecurityKey MemberKey => new(cfg["Jwt:MemberKey"] is { Length: > 0 } k ? Encoding.UTF8.GetBytes(k) : HMACSHA256.HashData(Encoding.UTF8.GetBytes(cfg["Jwt:Key"] ?? ""), Encoding.UTF8.GetBytes("ce-member")));
     public string IssueMember(Member m)
     {
-        var t = new JwtSecurityToken("ce-admin", "ce-member", [new Claim("sub", m.Id)], expires: DateTime.UtcNow.AddDays(7), signingCredentials: new SigningCredentials(Key, SecurityAlgorithms.HmacSha256));
+        var t = new JwtSecurityToken("ce-admin", "ce-member", [new Claim("sub", m.Id), new Claim("tv", m.TokenVersion.ToString())], expires: DateTime.UtcNow.AddDays(7), signingCredentials: new SigningCredentials(MemberKey, SecurityAlgorithms.HmacSha256));
         return new JwtSecurityTokenHandler().WriteToken(t);
     }
     public string Issue(AdminUser u)
     {
         var t = new JwtSecurityToken("ce-admin", "ce-admin",
-            [new Claim("sub", u.Id), new Claim("name", u.Name)], expires: DateTime.UtcNow.AddHours(8),
+            [new Claim("sub", u.Id), new Claim("name", u.Name), new Claim("tv", u.TokenVersion.ToString())], expires: DateTime.UtcNow.AddHours(4),
             signingCredentials: new SigningCredentials(Key, SecurityAlgorithms.HmacSha256));
         return new JwtSecurityTokenHandler().WriteToken(t);
     }
@@ -102,6 +107,7 @@ public class Access(IMongoDatabase db)
         if (id is null) return null;
         var u = db.GetCollection<AdminUser>("adminUsers").Find(x => x.Id == id && x.Active).FirstOrDefault();
         if (u is null) return null;
+        if ((p.FindFirstValue("tv") ?? "0") != u.TokenVersion.ToString()) return null; // session revoked (password change, deactivation, sign-out)
         var r = u.RoleId == "super" ? Catalogue.SuperAdmin() : db.GetCollection<Role>("roles").Find(x => x.Id == u.RoleId).FirstOrDefault();
         return r is null ? null : (u, r);
     }

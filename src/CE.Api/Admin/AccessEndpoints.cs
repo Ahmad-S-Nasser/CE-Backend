@@ -1,6 +1,7 @@
 using System.Threading.RateLimiting;
 using CE.Api.Data;
 using CE.Api.Domain;
+using CE.Api.Security;
 using MongoDB.Driver;
 
 namespace CE.Api.Admin;
@@ -18,12 +19,28 @@ public static class AccessEndpoints
 
         g.MapPost("/auth/login", (IMongoDatabase db, TokenService tokens, Access access, LoginRequest r) =>
         {
-            var u = db.GetCollection<AdminUser>("adminUsers").Find(x => x.Email == r.Email.Trim().ToLowerInvariant() && x.Active).FirstOrDefault();
-            // same response for unknown user / wrong password
-            if (u is null || !Passwords.Verify(r.Password ?? "", u.PasswordHash)) return Results.Json(new { error = "invalid_credentials" }, statusCode: 401);
+            var col = db.GetCollection<AdminUser>("adminUsers");
+            var email = (r.Email ?? "").Trim().ToLowerInvariant();
+            var u = col.Find(x => x.Email == email && x.Active).FirstOrDefault();
+            // one answer for unknown user, wrong password and locked account (no enumeration)
+            var bad = Results.Json(new { error = "invalid_credentials" }, statusCode: 401);
+            if (u is null || Lockout.IsLocked(u.LockedUntil)) { Lockout.Burn(r.Password); return bad; }
+            if (!Passwords.Verify(r.Password ?? "", u.PasswordHash))
+            {
+                if (LockoutStore.Fail(col, u.Id, x => x.Failed)) access.Audit(u, "login.locked", "adminUser", u.Id, $"{Lockout.Max} wrong passwords");
+                return bad;
+            }
+            LockoutStore.Reset(col, u.Id);
             access.Audit(u, "login", "adminUser", u.Id);
             return Results.Ok(new { token = tokens.Issue(u) });
         }).RequireRateLimiting("login");
+
+        // server-side sign-out: bumps the session version so the token stops working everywhere, not just in this browser
+        g.MapPost("/auth/logout", (HttpContext http, IMongoDatabase db, Access access) =>
+        {
+            if (access.Resolve(http.User) is { } r) { LockoutStore.Revoke(db.GetCollection<AdminUser>("adminUsers"), r.User.Id); access.Audit(r.User, "logout", "adminUser", r.User.Id); }
+            return Results.Ok();
+        }).RequireAuthorization();
 
         g.MapGet("/me", (HttpContext http) =>
         {
@@ -93,7 +110,7 @@ public static class AccessEndpoints
             var (me, _) = http.Ctx();
             var email = r.Email?.Trim().ToLowerInvariant() ?? "";
             if (!email.Contains('@') || string.IsNullOrWhiteSpace(r.Name)) return Results.BadRequest(new { error = "invalid" });
-            if (r.Password is null || r.Password.Length < 10) return Results.BadRequest(new { error = "weak_password" });
+            if (PasswordPolicy.Check(r.Password, email) is { } pe) return Results.BadRequest(new { error = pe });
             if (r.RoleId != "super" && db.GetCollection<Role>("roles").CountDocuments(x => x.Id == r.RoleId) == 0) return Results.BadRequest(new { error = "role_invalid" });
             if (db.GetCollection<AdminUser>("adminUsers").CountDocuments(x => x.Email == email) > 0) return Results.BadRequest(new { error = "email_taken" });
             var u = new AdminUser { Id = Guid.NewGuid().ToString("N"), Email = email, Name = r.Name.Trim(), RoleId = r.RoleId, PasswordHash = Passwords.Hash(r.Password), Active = r.Active };
@@ -107,8 +124,13 @@ public static class AccessEndpoints
             var (me, _) = http.Ctx();
             if (id == me.Id && !r.Active) return Results.BadRequest(new { error = "cannot_deactivate_self" });
             var upd = Builders<AdminUser>.Update.Set(x => x.Name, r.Name.Trim()).Set(x => x.RoleId, r.RoleId).Set(x => x.Active, r.Active);
-            if (!string.IsNullOrEmpty(r.Password)) { if (r.Password.Length < 10) return Results.BadRequest(new { error = "weak_password" }); upd = upd.Set(x => x.PasswordHash, Passwords.Hash(r.Password)); }
-            if (db.GetCollection<AdminUser>("adminUsers").UpdateOne(x => x.Id == id, upd).MatchedCount == 0) return Results.NotFound();
+            var users = db.GetCollection<AdminUser>("adminUsers");
+            var target = users.Find(x => x.Id == id).FirstOrDefault();
+            if (target is null) return Results.NotFound();
+            if (!string.IsNullOrEmpty(r.Password)) { if (PasswordPolicy.Check(r.Password, target.Email) is { } pe) return Results.BadRequest(new { error = pe }); upd = upd.Set(x => x.PasswordHash, Passwords.Hash(r.Password)).Set(x => x.Failed, 0).Set(x => x.LockedUntil, null); }
+            users.UpdateOne(x => x.Id == id, upd);
+            // a new password, a deactivation or a role change signs the person's open sessions out
+            if (!string.IsNullOrEmpty(r.Password) || !r.Active) LockoutStore.Revoke(users, id);
             http.RequestServices.GetRequiredService<Access>().Audit(me, "user.update", "adminUser", id);
             return Results.Ok();
         }).Need("dashUsers", "manage");

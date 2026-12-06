@@ -67,7 +67,7 @@ public static class MemberGuard
             if (!auth.Succeeded || id is null) return Results.Unauthorized();
             var db = http.RequestServices.GetRequiredService<IMongoDatabase>();
             var m = db.GetCollection<Member>("members").Find(x => x.Id == id && x.Active).FirstOrDefault();
-            if (m is null) return Results.Unauthorized();
+            if (m is null || (auth.Principal?.FindFirstValue("tv") ?? "0") != m.TokenVersion.ToString()) return Results.Unauthorized(); // revoked session
             var sub = MemberCore.Current(db, m.Id, PriceEndpoints.Today());
             if (premium && sub is null) return Results.Json(new { error = "subscription_required" }, statusCode: 403);
             http.Items[MemberCore.Key] = (m, sub);
