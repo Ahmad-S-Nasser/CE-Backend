@@ -19,3 +19,8 @@ MongoDB auth + network limits + TLS + backups; real `Jwt:Key`; HTTPS only; remov
 - `Domain/` models · `Data/` catalog cache + seed
 - `Endpoints/` public API (`/api/public/*`) · `Admin/` auth, roles, audit, prices, bulk pricing, stop/reactivate (`/api/admin/*`)
 - Every admin endpoint declares the permission it needs (`.Need("prices", "manage")`); the role is loaded from the DB per request, so role edits apply immediately. Every admin write goes to the `audit` collection.
+
+## Reports
+`/api/admin/reports/{daily.pdf,daily.xlsx,range.xlsx,average.xlsx}` (Excel via ClosedXML, PDF via QuestPDF).
+- QuestPDF runs under its **Community licence** (free below its revenue threshold): confirm it fits the owner's company before production, or buy a licence.
+- The PDF font (Alexandria, OFL) ships in `src/CE.Api/Fonts/`; QuestPDF does not read system fonts.

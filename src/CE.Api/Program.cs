@@ -55,4 +55,5 @@ app.MapContent();
 app.MapAdminAccess();
 app.MapAdminPrices();
 app.MapAdminContent();
+app.MapAdminReports();
 app.Run();
