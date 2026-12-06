@@ -79,6 +79,16 @@ public static class ContentEndpoints
             return Results.Ok(new { ok = true });
         }).RequireRateLimiting("forms");
 
+        g.MapPost("/newsletter", (IMongoDatabase db, NewsletterSignup s) =>
+        {
+            var email = s.Email?.Trim().ToLowerInvariant() ?? "";
+            if (!email.Contains('@') || !Ok(email, 160) || !Ok(s.Name, 120, false) || s.Topics is null || s.Topics.Count > 5 || s.Topics.Any(t => !Ok(t, 40))) return Results.BadRequest(new { error = "invalid" });
+            var col = db.GetCollection<NewsletterSignup>("newsletter");
+            if (col.CountDocuments(x => x.Email == email) == 0) // idempotent: a repeat signup is not an error and reveals nothing
+                col.InsertOne(new NewsletterSignup { Id = Guid.NewGuid().ToString("N"), Name = s.Name?.Trim() ?? "", Email = email, Topics = s.Topics, CreatedAt = DateTime.UtcNow });
+            return Results.Ok(new { ok = true });
+        }).RequireRateLimiting("forms");
+
         g.MapPost("/jobs/{slug}/apply", (IMongoDatabase db, string slug, JobApplication a) =>
         {
             var job = db.GetCollection<Job>("jobs").Find(j => j.Slug == slug && j.Active).FirstOrDefault();

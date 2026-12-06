@@ -35,3 +35,4 @@ public class QuoteRequest { public string Id { get; set; } = ""; public string N
 public class SitePage { public string Id { get; set; } = ""; public string Slug { get; set; } = ""; public Localized Title { get; set; } = new("", ""); public Localized Body { get; set; } = new("", ""); public bool Published { get; set; } = true; }
 /// <summary>Subscription plan. Payment is offline; price/duration set by admin. Price null = "to be set".</summary>
 public class Plan { public string Id { get; set; } = ""; public int Order { get; set; } public Localized Name { get; set; } = new("", ""); public int Days { get; set; } public decimal? Price { get; set; } public bool Active { get; set; } = true; }
+public class NewsletterSignup { public string Id { get; set; } = ""; public string Name { get; set; } = ""; public string Email { get; set; } = ""; public List<string> Topics { get; set; } = []; public DateTime CreatedAt { get; set; } }
