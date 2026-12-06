@@ -190,7 +190,7 @@ public static class MemberEndpoints
         }).NeedMember(true);
 
         // ---- public: request a subscription (no account needed) ----
-        app.MapPost("/api/subscription-requests", (IMongoDatabase db, SubscriptionRequest r) =>
+        app.MapPost("/api/public/subscription-requests", (IMongoDatabase db, SubscriptionRequest r) =>
         {
             static bool Ok(string? s, int max, bool req = true) => string.IsNullOrWhiteSpace(s) ? !req : s.Length <= max;
             if (!Ok(r.Name, 120) || !Ok(r.Phone, 30) || !Ok(r.Email, 160, false) || !Ok(r.Company, 160, false) || !Ok(r.PlanId, 40, false) || !Ok(r.Message, 1000, false)) return Results.BadRequest(new { error = "invalid" });
