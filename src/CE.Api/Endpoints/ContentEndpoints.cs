@@ -29,7 +29,7 @@ public static class ContentEndpoints
         g.MapGet("/news", (IMongoDatabase db, string? category, string lang = "ar", int take = 20) =>
         {
             var cats = db.GetCollection<NewsCategory>("newsCategories").Find(_ => true).ToList();
-            var f = Builders<Article>.Filter.Eq(a => a.Published, true);
+            var f = Builders<Article>.Filter.Eq(a => a.Published, true) & Builders<Article>.Filter.Lte(a => a.PublishedAt, DateTime.UtcNow);
             if (category is not null) { var c = cats.FirstOrDefault(x => x.Slug == category); if (c is null) return Results.Ok(Array.Empty<object>()); f &= Builders<Article>.Filter.Eq(a => a.CategoryId, c.Id); }
             var list = db.GetCollection<Article>("articles").Find(f).SortByDescending(a => a.PublishedAt).Limit(Math.Clamp(take, 1, 50)).ToList();
             return Results.Ok(list.Select(a => new { a.Slug, a.Image, a.PublishedAt, title = L(a.Title, lang), category = L(cats.FirstOrDefault(c => c.Id == a.CategoryId)?.Name ?? new("", ""), lang), categorySlug = cats.FirstOrDefault(c => c.Id == a.CategoryId)?.Slug }));
@@ -37,7 +37,7 @@ public static class ContentEndpoints
 
         g.MapGet("/news/{slug}", (IMongoDatabase db, string slug, string lang = "ar") =>
         {
-            var a = db.GetCollection<Article>("articles").Find(x => x.Slug == slug && x.Published).FirstOrDefault();
+            var a = db.GetCollection<Article>("articles").Find(x => x.Slug == slug && x.Published && x.PublishedAt <= DateTime.UtcNow).FirstOrDefault();
             if (a is null) return Results.NotFound();
             var c = db.GetCollection<NewsCategory>("newsCategories").Find(x => x.Id == a.CategoryId).FirstOrDefault();
             return Results.Ok(new { a.Slug, a.Image, a.PublishedAt, title = L(a.Title, lang), body = L(a.Body, lang), category = c is null ? "" : L(c.Name, lang) });

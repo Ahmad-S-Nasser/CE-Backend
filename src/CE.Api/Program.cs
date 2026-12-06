@@ -1,4 +1,4 @@
-﻿using System.Threading.RateLimiting;
+using System.Threading.RateLimiting;
 using CE.Api.Admin;
 using CE.Api.Data;
 using CE.Api.Domain;
@@ -44,6 +44,7 @@ if (app.Environment.IsDevelopment())
     Seed.Run(db);
     AdminSeed.Run(db, app.Logger);
 }
+app.UseUploads();
 app.UseCors();
 app.UseRateLimiter();
 app.UseAuthentication();
@@ -53,4 +54,5 @@ app.MapPublic();
 app.MapContent();
 app.MapAdminAccess();
 app.MapAdminPrices();
+app.MapAdminContent();
 app.Run();
