@@ -1,0 +1,1 @@
+{ "name": "ce-catalog-tools", "private": true, "version": "1.0.0", "description": "Builds data/catalog/catalog.json (+ logos) from the companies-and-products workbook", "dependencies": { "exceljs": "^4.4.0" } }

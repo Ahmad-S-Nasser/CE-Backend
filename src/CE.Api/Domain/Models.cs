@@ -10,13 +10,13 @@ public class Product { public string Id { get; set; } = ""; public string Catego
 
 public class Producer { public string Id { get; set; } = ""; public Localized Name { get; set; } = new("", ""); public string Slug { get; set; } = ""; public string? LogoUrl { get; set; } public string? CategoryId { get; set; } public bool Active { get; set; } = true; }
 
-public class Governorate { public string Id { get; set; } = ""; public Localized Name { get; set; } = new("", ""); public string Slug { get; set; } = ""; public bool Active { get; set; } = true; }
+public class Governorate { public string Id { get; set; } = ""; public Localized Name { get; set; } = new("", ""); public string Slug { get; set; } = ""; public string? Iso { get; set; } public bool Active { get; set; } = true; }
 
 /// <summary>Optional administrative area inside a governorate (ADMIN-SPEC §3).</summary>
 public class Area { public string Id { get; set; } = ""; public string GovernorateId { get; set; } = ""; public Localized Name { get; set; } = new("", ""); public bool Active { get; set; } = true; }
 
 /// <summary>Trade name ("الأسماء التجارية", shown in admin as "الأسعار"): a producer's brand of a product.</summary>
-public class TradeName { public string Id { get; set; } = ""; public string ProductId { get; set; } = ""; public string ProducerId { get; set; } = ""; public Localized Name { get; set; } = new("", ""); public bool Active { get; set; } = true; public DateOnly? StoppedFrom { get; set; } public string? StopReason { get; set; } }
+public class TradeName { public string Id { get; set; } = ""; public string ProductId { get; set; } = ""; public string ProducerId { get; set; } = ""; public Localized Name { get; set; } = new("", ""); public string? Grade { get; set; } public decimal? Strength { get; set; } public bool Active { get; set; } = true; public DateOnly? StoppedFrom { get; set; } public string? StopReason { get; set; } }
 
 public class Source { public string Id { get; set; } = ""; public Localized Name { get; set; } = new("", ""); public bool Active { get; set; } = true; }
 
@@ -39,3 +39,6 @@ public class PriceEntry
     /// <summary>Old values kept when a day is replaced ("old value kept in the edit log").</summary>
     public List<PriceEdit> Edits { get; set; } = [];
 }
+
+/// <summary>Where a trade name is sold: governorate (and optionally an administrative area). Independent of prices, so the map works before any price is entered; a price for a new place adds its row automatically.</summary>
+public class Availability { public string Id { get; set; } = ""; public string TradeNameId { get; set; } = ""; public string GovernorateId { get; set; } = ""; public string? AreaId { get; set; } }

@@ -41,6 +41,12 @@ MongoDB auth/TLS/network limits/backups (infrastructure), email verification and
 - `Endpoints/` public API (`/api/public/*`) · `Admin/` auth, roles, audit, prices, bulk pricing, stop/reactivate (`/api/admin/*`)
 - Every admin endpoint declares the permission it needs (`.Need("prices", "manage")`); the role is loaded from the DB per request, so role edits apply immediately. Every admin write goes to the `audit` collection.
 
+## Catalogue import and manufacturers map
+- `data/catalog/` holds the real producers, products, trade names, governorates and where each brand is sold (built from `companies and products.xlsx` by `tools/catalog/build-catalog.js`; logos converted with `convert-logos.ps1`). The file has **no prices**.
+- Load it: `dotnet run --no-build -- import-catalog` (dry run) then `... import-catalog --replace`. `--replace` **drops** categories, products, producers, trade names, governorates, areas, prices, availability and alerts first.
+- Map API: `/api/member/map/{overview,region,producer/{id}}` (active subscription required) and `/api/admin/map/*` (permission `map`). A brand shows in a governorate/area when it is in `availability` or has a price row there.
+- Map outlines: geoBoundaries ADM1 (CC BY 4.0), converted by the front end's `scripts/build-egypt-map.mjs`.
+
 ## Reports
 `/api/admin/reports/{daily.pdf,daily.xlsx,range.xlsx,average.xlsx}` (Excel via ClosedXML, PDF via QuestPDF).
 - QuestPDF runs under its **Community licence** (free below its revenue threshold): confirm it fits the owner's company before production, or buy a licence.

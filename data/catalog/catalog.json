@@ -1,0 +1,3945 @@
+{
+ "generatedFrom": "companies and products.xlsx",
+ "categories": [
+  {
+   "id": "cement",
+   "slug": "cement",
+   "ar": "أسمنت",
+   "en": "Cement"
+  }
+ ],
+ "products": [
+  {
+   "id": "p-ord",
+   "slug": "ordinary",
+   "ar": "أسمنت بورتلاندي عادي",
+   "en": "Ordinary Portland cement"
+  },
+  {
+   "id": "p-poz",
+   "slug": "pozzolanic",
+   "ar": "أسمنت بورتلاندي بوزولاني",
+   "en": "Portland pozzolanic cement"
+  },
+  {
+   "id": "p-res",
+   "slug": "resistant",
+   "ar": "أسمنت بورتلاندي مقاوم للكبريتات",
+   "en": "Sulfate-resistant Portland cement"
+  },
+  {
+   "id": "p-rpz",
+   "slug": "resistant-pozzolanic",
+   "ar": "أسمنت بوزولاني مقاوم",
+   "en": "Sulfate-resistant pozzolanic cement"
+  },
+  {
+   "id": "p-mix",
+   "slug": "blended",
+   "ar": "أسمنت مخلوط",
+   "en": "Blended cement"
+  },
+  {
+   "id": "p-slag",
+   "slug": "slag",
+   "ar": "أسمنت الخبث (سلاج)",
+   "en": "Slag cement"
+  },
+  {
+   "id": "p-white",
+   "slug": "white",
+   "ar": "أسمنت أبيض",
+   "en": "White cement"
+  }
+ ],
+ "governorates": [
+  {
+   "id": "g-cairo",
+   "slug": "cairo",
+   "iso": "EG-C",
+   "ar": "القاهرة",
+   "en": "Cairo"
+  },
+  {
+   "id": "g-giza",
+   "slug": "giza",
+   "iso": "EG-GZ",
+   "ar": "الجيزة",
+   "en": "Giza"
+  },
+  {
+   "id": "g-qalyubia",
+   "slug": "qalyubia",
+   "iso": "EG-KB",
+   "ar": "القليوبية",
+   "en": "Qalyubia"
+  },
+  {
+   "id": "g-menoufia",
+   "slug": "menoufia",
+   "iso": "EG-MNF",
+   "ar": "المنوفية",
+   "en": "Menoufia"
+  },
+  {
+   "id": "g-sharqia",
+   "slug": "sharqia",
+   "iso": "EG-SHR",
+   "ar": "الشرقية",
+   "en": "Sharqia"
+  },
+  {
+   "id": "g-gharbia",
+   "slug": "gharbia",
+   "iso": "EG-GH",
+   "ar": "الغربية",
+   "en": "Gharbia"
+  },
+  {
+   "id": "g-dakahlia",
+   "slug": "dakahlia",
+   "iso": "EG-DK",
+   "ar": "الدقهلية",
+   "en": "Dakahlia"
+  },
+  {
+   "id": "g-damietta",
+   "slug": "damietta",
+   "iso": "EG-DT",
+   "ar": "دمياط",
+   "en": "Damietta"
+  },
+  {
+   "id": "g-port-said",
+   "slug": "port-said",
+   "iso": "EG-PTS",
+   "ar": "بورسعيد",
+   "en": "Port Said"
+  },
+  {
+   "id": "g-ismailia",
+   "slug": "ismailia",
+   "iso": "EG-IS",
+   "ar": "الإسماعيلية",
+   "en": "Ismailia"
+  },
+  {
+   "id": "g-suez",
+   "slug": "suez",
+   "iso": "EG-SUZ",
+   "ar": "السويس",
+   "en": "Suez"
+  },
+  {
+   "id": "g-beheira",
+   "slug": "beheira",
+   "iso": "EG-BH",
+   "ar": "البحيرة",
+   "en": "Beheira"
+  },
+  {
+   "id": "g-kafr-el-sheikh",
+   "slug": "kafr-el-sheikh",
+   "iso": "EG-KFS",
+   "ar": "كفر الشيخ",
+   "en": "Kafr El Sheikh"
+  },
+  {
+   "id": "g-alexandria",
+   "slug": "alexandria",
+   "iso": "EG-ALX",
+   "ar": "الإسكندرية",
+   "en": "Alexandria"
+  },
+  {
+   "id": "g-matrouh",
+   "slug": "matrouh",
+   "iso": "EG-MT",
+   "ar": "مطروح",
+   "en": "Matrouh"
+  },
+  {
+   "id": "g-fayoum",
+   "slug": "fayoum",
+   "iso": "EG-FYM",
+   "ar": "الفيوم",
+   "en": "Fayoum"
+  },
+  {
+   "id": "g-beni-suef",
+   "slug": "beni-suef",
+   "iso": "EG-BNS",
+   "ar": "بني سويف",
+   "en": "Beni Suef"
+  },
+  {
+   "id": "g-minya",
+   "slug": "minya",
+   "iso": "EG-MN",
+   "ar": "المنيا",
+   "en": "Minya"
+  },
+  {
+   "id": "g-assiut",
+   "slug": "assiut",
+   "iso": "EG-AST",
+   "ar": "أسيوط",
+   "en": "Assiut"
+  },
+  {
+   "id": "g-sohag",
+   "slug": "sohag",
+   "iso": "EG-SHG",
+   "ar": "سوهاج",
+   "en": "Sohag"
+  },
+  {
+   "id": "g-qena",
+   "slug": "qena",
+   "iso": "EG-KN",
+   "ar": "قنا",
+   "en": "Qena"
+  },
+  {
+   "id": "g-luxor",
+   "slug": "luxor",
+   "iso": "EG-LX",
+   "ar": "الأقصر",
+   "en": "Luxor"
+  },
+  {
+   "id": "g-aswan",
+   "slug": "aswan",
+   "iso": "EG-ASN",
+   "ar": "أسوان",
+   "en": "Aswan"
+  },
+  {
+   "id": "g-red-sea",
+   "slug": "red-sea",
+   "iso": "EG-BA",
+   "ar": "البحر الأحمر",
+   "en": "Red Sea"
+  },
+  {
+   "id": "g-new-valley",
+   "slug": "new-valley",
+   "iso": "EG-WAD",
+   "ar": "الوادي الجديد",
+   "en": "New Valley"
+  },
+  {
+   "id": "g-north-sinai",
+   "slug": "north-sinai",
+   "iso": "EG-SIN",
+   "ar": "شمال سيناء",
+   "en": "North Sinai"
+  },
+  {
+   "id": "g-south-sinai",
+   "slug": "south-sinai",
+   "iso": "EG-JS",
+   "ar": "جنوب سيناء",
+   "en": "South Sinai"
+  }
+ ],
+ "areas": [
+  {
+   "id": "a-north-coast",
+   "governorateId": "g-matrouh",
+   "ar": "الساحل الشمالي",
+   "en": "North Coast"
+  }
+ ],
+ "producers": [
+  {
+   "id": "c-amreyah",
+   "key": "1",
+   "slug": "amreyah",
+   "ar": "شركة العامرية",
+   "en": "Amreyah Cement",
+   "logo": "c-amreyah.png",
+   "order": 0
+  },
+  {
+   "id": "c-titan-alexandria",
+   "key": "2",
+   "slug": "titan-alexandria",
+   "ar": "شركة تيتان الإسكندرية (المكس)",
+   "en": "Titan Alexandria (El Max)",
+   "logo": "c-titan-alexandria.png",
+   "order": 1
+  },
+  {
+   "id": "c-titan-beni-suef",
+   "key": "3",
+   "slug": "titan-beni-suef",
+   "ar": "شركة تيتان بني سويف",
+   "en": "Titan Beni Suef",
+   "logo": "c-titan-beni-suef.png",
+   "order": 2
+  },
+  {
+   "id": "c-asec-minya",
+   "key": "4",
+   "slug": "asec-minya",
+   "ar": "مجموعة مصر أسيك – المنيا",
+   "en": "ASEC Misr Group – Minya",
+   "logo": "c-asec-minya.png",
+   "order": 3
+  },
+  {
+   "id": "c-asec-qena",
+   "key": "5",
+   "slug": "asec-qena",
+   "ar": "مجموعة مصر أسيك – قنا",
+   "en": "ASEC Misr Group – Qena",
+   "logo": "c-asec-qena.png",
+   "order": 4
+  },
+  {
+   "id": "c-arabian",
+   "key": "6",
+   "slug": "arabian",
+   "ar": "الشركة العربية للأسمنت",
+   "en": "Arabian Cement Company",
+   "logo": "c-arabian.png",
+   "order": 5
+  },
+  {
+   "id": "c-national-beni-suef",
+   "key": "7",
+   "slug": "national-beni-suef",
+   "ar": "الشركة الوطنية للأسمنت – بني سويف",
+   "en": "National Cement Company – Beni Suef",
+   "logo": "c-national-beni-suef.png",
+   "order": 6
+  },
+  {
+   "id": "c-arish",
+   "key": "8",
+   "slug": "arish",
+   "ar": "شركة أسمنت العريش",
+   "en": "Arish Cement",
+   "logo": "c-arish.png",
+   "order": 7
+  },
+  {
+   "id": "c-sinai",
+   "key": "9",
+   "slug": "sinai",
+   "ar": "شركة أسمنت سيناء",
+   "en": "Sinai Cement",
+   "logo": "c-sinai.png",
+   "order": 8
+  },
+  {
+   "id": "c-tamir",
+   "key": "10",
+   "slug": "tamir",
+   "ar": "شركة التعمير (صناعات مواد البناء)",
+   "en": "Al Tamir (Building Materials Industries)",
+   "logo": "c-tamir.png",
+   "order": 9
+  },
+  {
+   "id": "c-assiut",
+   "key": "11",
+   "slug": "assiut",
+   "ar": "شركة أسيوط سيمكس",
+   "en": "Assiut Cemex",
+   "logo": "c-assiut.png",
+   "order": 10
+  },
+  {
+   "id": "c-heidelberg",
+   "key": "12",
+   "slug": "heidelberg",
+   "ar": "هايدلبرج ماتيريالز (حلوان – السويس – طرة – القطامية)",
+   "en": "Heidelberg Materials (Helwan – Suez – Tura – Qattamiya)",
+   "logo": "c-heidelberg.png",
+   "order": 11
+  },
+  {
+   "id": "c-holcim",
+   "key": "13",
+   "slug": "holcim",
+   "ar": "هولسيم",
+   "en": "Holcim",
+   "logo": "c-holcim.png",
+   "order": 12
+  },
+  {
+   "id": "c-sewedy",
+   "key": "14",
+   "slug": "sewedy",
+   "ar": "السويدي للأسمنت",
+   "en": "El Sewedy Cement",
+   "logo": "c-sewedy.png",
+   "order": 13
+  },
+  {
+   "id": "c-misr-beni-suef",
+   "key": "15",
+   "slug": "misr-beni-suef",
+   "ar": "مصر بني سويف",
+   "en": "Misr Beni Suef Cement",
+   "logo": "c-misr-beni-suef.png",
+   "order": 14
+  },
+  {
+   "id": "c-masreen",
+   "key": "16",
+   "slug": "masreen",
+   "ar": "المصريين",
+   "en": "Al Masreen Cement",
+   "logo": "c-masreen.png",
+   "order": 15
+  },
+  {
+   "id": "c-medcom-aswan",
+   "key": "17",
+   "slug": "medcom-aswan",
+   "ar": "ميدكوم أسوان",
+   "en": "Medcom Aswan",
+   "logo": "c-medcom-aswan.png",
+   "order": 16
+  },
+  {
+   "id": "c-nahda",
+   "key": "18",
+   "slug": "nahda",
+   "ar": "شركة النهضة للصناعات",
+   "en": "Al Nahda Industries",
+   "logo": "c-nahda.png",
+   "order": 17
+  },
+  {
+   "id": "c-wadi-el-nile",
+   "key": "19",
+   "slug": "wadi-el-nile",
+   "ar": "شركة وادي النيل",
+   "en": "Wadi El Nile Cement",
+   "logo": "c-wadi-el-nile.png",
+   "order": 18
+  },
+  {
+   "id": "c-south-valley",
+   "key": "20",
+   "slug": "south-valley",
+   "ar": "جنوب الوادي",
+   "en": "South Valley Cement",
+   "logo": "c-south-valley.png",
+   "order": 19
+  },
+  {
+   "id": "c-shoura",
+   "key": "21",
+   "slug": "shoura",
+   "ar": "الشورى للأسمنت",
+   "en": "Al Shoura Cement",
+   "logo": null,
+   "order": 20
+  },
+  {
+   "id": "c-sinai-white",
+   "key": "sinaiwhite",
+   "slug": "sinai-white",
+   "ar": "سيناء للأسمنت الأبيض",
+   "en": "Sinai White Cement",
+   "logo": "/assets/logos/p_sinaiwhite.jpg",
+   "order": 21
+  },
+  {
+   "id": "c-royal-minya",
+   "key": "royal",
+   "slug": "royal-minya",
+   "ar": "رويال المنيا للأسمنت الأبيض",
+   "en": "Royal Minya White Cement",
+   "logo": "/assets/logos/p_royal.jpg",
+   "order": 22
+  },
+  {
+   "id": "c-cleopatra",
+   "key": "cleo",
+   "slug": "cleopatra",
+   "ar": "كليوباترا",
+   "en": "Cleopatra Cement",
+   "logo": "/assets/logos/p_cleopatra.jpg",
+   "order": 23
+  }
+ ],
+ "tradeNames": [
+  {
+   "id": "t-amreyah-1",
+   "producerId": "c-amreyah",
+   "productId": "p-poz",
+   "ar": "أسمنت العامرية 42.5",
+   "en": "Al Amreyah Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-amreyah-2",
+   "producerId": "c-amreyah",
+   "productId": "p-poz",
+   "ar": "أسمنت البرج 42.5",
+   "en": "Al Borg Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-amreyah-3",
+   "producerId": "c-amreyah",
+   "productId": "p-poz",
+   "ar": "أسمنت الصرح 42.5",
+   "en": "Al Sarh Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-amreyah-4",
+   "producerId": "c-amreyah",
+   "productId": "p-poz",
+   "ar": "أسمنت الدلتا 42.5",
+   "en": "Delta Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-amreyah-5",
+   "producerId": "c-amreyah",
+   "productId": "p-rpz",
+   "ar": "أسمنت الأساس",
+   "en": "Al Asas Cement",
+   "grade": "CEM IV",
+   "strength": null
+  },
+  {
+   "id": "t-amreyah-6",
+   "producerId": "c-amreyah",
+   "productId": "p-mix",
+   "ar": "أسمنت سوبر لوكس 22.5",
+   "en": "Super Lux Cement 22.5",
+   "grade": "",
+   "strength": 22.5
+  },
+  {
+   "id": "t-titan-alexandria-1",
+   "producerId": "c-titan-alexandria",
+   "productId": "p-poz",
+   "ar": "أسمنت تيتان الإسكندرية 42.5",
+   "en": "Titan Alexandria Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-titan-alexandria-2",
+   "producerId": "c-titan-alexandria",
+   "productId": "p-res",
+   "ar": "أسمنت تيتان الإسكندرية مقاوم",
+   "en": "Titan Alexandria Resistant Cement",
+   "grade": "CEM I",
+   "strength": null
+  },
+  {
+   "id": "t-titan-beni-suef-1",
+   "producerId": "c-titan-beni-suef",
+   "productId": "p-poz",
+   "ar": "أسمنت تيتان بني سويف 42.5",
+   "en": "Titan Beni Suef Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-titan-beni-suef-2",
+   "producerId": "c-titan-beni-suef",
+   "productId": "p-rpz",
+   "ar": "أسمنت تيتان بني سويف مقاوم",
+   "en": "Titan Beni Suef Resistant Cement",
+   "grade": "CEM IV",
+   "strength": null
+  },
+  {
+   "id": "t-asec-minya-1",
+   "producerId": "c-asec-minya",
+   "productId": "p-poz",
+   "ar": "أسمنت المنيا 42.5",
+   "en": "Minya Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-asec-minya-2",
+   "producerId": "c-asec-minya",
+   "productId": "p-poz",
+   "ar": "أسمنت المعلم 42.5",
+   "en": "Al Moallem Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-asec-minya-3",
+   "producerId": "c-asec-minya",
+   "productId": "p-poz",
+   "ar": "أسمنت الفيوم 42.5",
+   "en": "Fayoum Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-asec-minya-4",
+   "producerId": "c-asec-minya",
+   "productId": "p-poz",
+   "ar": "أسمنت حورس 42.5",
+   "en": "Horus Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-asec-minya-5",
+   "producerId": "c-asec-minya",
+   "productId": "p-res",
+   "ar": "أسمنت المنيا مقاوم",
+   "en": "Minya Resistant Cement",
+   "grade": "CEM I",
+   "strength": null
+  },
+  {
+   "id": "t-asec-minya-6",
+   "producerId": "c-asec-minya",
+   "productId": "p-rpz",
+   "ar": "أسمنت المنيا مقاوم",
+   "en": "Minya Resistant Cement",
+   "grade": "CEM IV",
+   "strength": null
+  },
+  {
+   "id": "t-asec-minya-7",
+   "producerId": "c-asec-minya",
+   "productId": "p-rpz",
+   "ar": "أسمنت المعلم مقاوم",
+   "en": "Al Moallem Resistant Cement",
+   "grade": "CEM IV",
+   "strength": null
+  },
+  {
+   "id": "t-asec-qena-1",
+   "producerId": "c-asec-qena",
+   "productId": "p-poz",
+   "ar": "أسمنت قنا 42.5",
+   "en": "Qena Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-asec-qena-2",
+   "producerId": "c-asec-qena",
+   "productId": "p-poz",
+   "ar": "أسمنت الأقصر 42.5",
+   "en": "Luxor Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-asec-qena-3",
+   "producerId": "c-asec-qena",
+   "productId": "p-poz",
+   "ar": "أسمنت المسلة 42.5",
+   "en": "Al Masalla Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-asec-qena-4",
+   "producerId": "c-asec-qena",
+   "productId": "p-rpz",
+   "ar": "أسمنت قنا مقاوم",
+   "en": "Qena Resistant Cement",
+   "grade": "CEM IV",
+   "strength": null
+  },
+  {
+   "id": "t-arabian-1",
+   "producerId": "c-arabian",
+   "productId": "p-ord",
+   "ar": "أسمنت المسلح بلس 42.5",
+   "en": "Al Mosalah Plus Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-arabian-2",
+   "producerId": "c-arabian",
+   "productId": "p-poz",
+   "ar": "أسمنت المسلح 42.5",
+   "en": "Al Mosalah Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-arabian-3",
+   "producerId": "c-arabian",
+   "productId": "p-poz",
+   "ar": "أسمنت النصر 42.5",
+   "en": "Al Nasr Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-arabian-4",
+   "producerId": "c-arabian",
+   "productId": "p-rpz",
+   "ar": "أسمنت المسلح مقاوم",
+   "en": "Al Mosalah Resistant Cement",
+   "grade": "CEM IV",
+   "strength": null
+  },
+  {
+   "id": "t-arabian-5",
+   "producerId": "c-arabian",
+   "productId": "p-mix",
+   "ar": "أسمنت المسلح تشطيبات 32.5",
+   "en": "Al Mosalah Finishing Cement 32.5",
+   "grade": "",
+   "strength": 32.5
+  },
+  {
+   "id": "t-national-beni-suef-1",
+   "producerId": "c-national-beni-suef",
+   "productId": "p-ord",
+   "ar": "أسمنت السهم 52.5",
+   "en": "Al Sahm Cement 52.5",
+   "grade": "CEM I",
+   "strength": 52.5
+  },
+  {
+   "id": "t-national-beni-suef-2",
+   "producerId": "c-national-beni-suef",
+   "productId": "p-ord",
+   "ar": "أسمنت السهم 42.5",
+   "en": "Al Sahm Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-national-beni-suef-3",
+   "producerId": "c-national-beni-suef",
+   "productId": "p-res",
+   "ar": "أسمنت السهم مقاوم",
+   "en": "Al Sahm Resistant Cement",
+   "grade": "CEM I",
+   "strength": null
+  },
+  {
+   "id": "t-national-beni-suef-4",
+   "producerId": "c-national-beni-suef",
+   "productId": "p-mix",
+   "ar": "أسمنت اهل مصر 32.5",
+   "en": "Ahl Masr Cement 32.5",
+   "grade": "",
+   "strength": 32.5
+  },
+  {
+   "id": "t-arish-1",
+   "producerId": "c-arish",
+   "productId": "p-ord",
+   "ar": "أسمنت العسكري 52.5",
+   "en": "Al Askary Cement 52.5",
+   "grade": "CEM I",
+   "strength": 52.5
+  },
+  {
+   "id": "t-arish-2",
+   "producerId": "c-arish",
+   "productId": "p-ord",
+   "ar": "أسمنت العسكري 42.5",
+   "en": "Al Askary Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-arish-3",
+   "producerId": "c-arish",
+   "productId": "p-mix",
+   "ar": "أسمنت العسكري تشطيبات 22.5",
+   "en": "Al Askary Finishing Cement 22.5",
+   "grade": "",
+   "strength": 22.5
+  },
+  {
+   "id": "t-sinai-1",
+   "producerId": "c-sinai",
+   "productId": "p-ord",
+   "ar": "أسمنت الكينج 52.5",
+   "en": "The King Cement 52.5",
+   "grade": "CEM I",
+   "strength": 52.5
+  },
+  {
+   "id": "t-sinai-2",
+   "producerId": "c-sinai",
+   "productId": "p-ord",
+   "ar": "أسمنت سوبر سيناء 42.5",
+   "en": "Super Sinai Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-sinai-3",
+   "producerId": "c-sinai",
+   "productId": "p-poz",
+   "ar": "أسمنت صقر سيناء 42.5",
+   "en": "Saqr Sinai Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-sinai-4",
+   "producerId": "c-sinai",
+   "productId": "p-mix",
+   "ar": "الأصلي 32.5",
+   "en": "Al Asly 32.5",
+   "grade": "",
+   "strength": 32.5
+  },
+  {
+   "id": "t-tamir-1",
+   "producerId": "c-tamir",
+   "productId": "p-ord",
+   "ar": "أسمنت التعمير 42.5",
+   "en": "Al Tamir Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-tamir-2",
+   "producerId": "c-tamir",
+   "productId": "p-ord",
+   "ar": "أسمنت التعمير 32.5",
+   "en": "Al Tamir Cement 32.5",
+   "grade": "CEM I",
+   "strength": 32.5
+  },
+  {
+   "id": "t-tamir-3",
+   "producerId": "c-tamir",
+   "productId": "p-res",
+   "ar": "أسمنت مقاوم التعمير",
+   "en": "Resistant Al Tamir Cement",
+   "grade": "CEM I",
+   "strength": null
+  },
+  {
+   "id": "t-tamir-4",
+   "producerId": "c-tamir",
+   "productId": "p-mix",
+   "ar": "أسمنت التعمير تشطيبات 22.5",
+   "en": "Al Tamir Finishing Cement 22.5",
+   "grade": "",
+   "strength": 22.5
+  },
+  {
+   "id": "t-assiut-1",
+   "producerId": "c-assiut",
+   "productId": "p-poz",
+   "ar": "أسمنت أسيوط 42.5",
+   "en": "Assiut Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-assiut-2",
+   "producerId": "c-assiut",
+   "productId": "p-poz",
+   "ar": "أسمنت الفهد 42.5",
+   "en": "Al Fahd Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-assiut-3",
+   "producerId": "c-assiut",
+   "productId": "p-poz",
+   "ar": "أسمنت المهندس 42.5",
+   "en": "Al Mohandes Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-assiut-4",
+   "producerId": "c-assiut",
+   "productId": "p-rpz",
+   "ar": "أسمنت أسيوط المقاوم",
+   "en": "Assiut Resistant Cement",
+   "grade": "CEM IV",
+   "strength": null
+  },
+  {
+   "id": "t-assiut-5",
+   "producerId": "c-assiut",
+   "productId": "p-mix",
+   "ar": "A1",
+   "en": "A1",
+   "grade": "",
+   "strength": null
+  },
+  {
+   "id": "t-heidelberg-1",
+   "producerId": "c-heidelberg",
+   "productId": "p-poz",
+   "ar": "أسمنت حلوان 42.5",
+   "en": "Helwan Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-heidelberg-2",
+   "producerId": "c-heidelberg",
+   "productId": "p-poz",
+   "ar": "أسمنت طرة 42.5",
+   "en": "Tura Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-heidelberg-3",
+   "producerId": "c-heidelberg",
+   "productId": "p-poz",
+   "ar": "أسمنت السويس 42.5",
+   "en": "Suez Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-heidelberg-4",
+   "producerId": "c-heidelberg",
+   "productId": "p-rpz",
+   "ar": "أسمنت حلوان مقاوم",
+   "en": "Helwan Resistant Cement",
+   "grade": "CEM IV",
+   "strength": null
+  },
+  {
+   "id": "t-heidelberg-5",
+   "producerId": "c-heidelberg",
+   "productId": "p-rpz",
+   "ar": "أسمنت السويس مقاوم",
+   "en": "Suez Resistant Cement",
+   "grade": "CEM IV",
+   "strength": null
+  },
+  {
+   "id": "t-heidelberg-6",
+   "producerId": "c-heidelberg",
+   "productId": "p-mix",
+   "ar": "واحة حلوان 22.5",
+   "en": "Waha Helwan 22.5",
+   "grade": "",
+   "strength": 22.5
+  },
+  {
+   "id": "t-heidelberg-7",
+   "producerId": "c-heidelberg",
+   "productId": "p-mix",
+   "ar": "واحة السويس 22.5",
+   "en": "Waha Suez 22.5",
+   "grade": "",
+   "strength": 22.5
+  },
+  {
+   "id": "t-heidelberg-8",
+   "producerId": "c-heidelberg",
+   "productId": "p-slag",
+   "ar": "أسمنت السويس سلاج",
+   "en": "Suez Slag Cement",
+   "grade": "CEM III",
+   "strength": null
+  },
+  {
+   "id": "t-holcim-1",
+   "producerId": "c-holcim",
+   "productId": "p-poz",
+   "ar": "أسمنت الممتاز 42.5",
+   "en": "Al Momtaz Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-holcim-2",
+   "producerId": "c-holcim",
+   "productId": "p-poz",
+   "ar": "الممتاز المخصوص 42.5",
+   "en": "Al Momtaz Al Makhsous 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-holcim-3",
+   "producerId": "c-holcim",
+   "productId": "p-rpz",
+   "ar": "أسمنت الممتاز مقاوم",
+   "en": "Al Momtaz Resistant Cement",
+   "grade": "CEM IV",
+   "strength": null
+  },
+  {
+   "id": "t-holcim-4",
+   "producerId": "c-holcim",
+   "productId": "p-mix",
+   "ar": "أسمنت الممتاز شطبنا 22.5",
+   "en": "Al Momtaz Shatabna Cement 22.5",
+   "grade": "",
+   "strength": 22.5
+  },
+  {
+   "id": "t-sewedy-1",
+   "producerId": "c-sewedy",
+   "productId": "p-ord",
+   "ar": "أسمنت السويدي 42.5",
+   "en": "El Sewedy Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-sewedy-2",
+   "producerId": "c-sewedy",
+   "productId": "p-res",
+   "ar": "أسمنت السويدي مقاوم",
+   "en": "El Sewedy Resistant Cement",
+   "grade": "CEM I",
+   "strength": null
+  },
+  {
+   "id": "t-sewedy-3",
+   "producerId": "c-sewedy",
+   "productId": "p-mix",
+   "ar": "أسمنت السويدي تشطيبات 22.5",
+   "en": "El Sewedy Finishing Cement 22.5",
+   "grade": "",
+   "strength": 22.5
+  },
+  {
+   "id": "t-misr-beni-suef-1",
+   "producerId": "c-misr-beni-suef",
+   "productId": "p-ord",
+   "ar": "أسمنت مصر بني سويف 52.5",
+   "en": "Misr Beni Suef Cement 52.5",
+   "grade": "CEM I",
+   "strength": 52.5
+  },
+  {
+   "id": "t-misr-beni-suef-2",
+   "producerId": "c-misr-beni-suef",
+   "productId": "p-ord",
+   "ar": "أسمنت مصر بني سويف 42.5",
+   "en": "Misr Beni Suef Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-misr-beni-suef-3",
+   "producerId": "c-misr-beni-suef",
+   "productId": "p-mix",
+   "ar": "أسمنت مصر بني سويف تشطيبات 32.5",
+   "en": "Misr Beni Suef Finishing Cement 32.5",
+   "grade": "",
+   "strength": 32.5
+  },
+  {
+   "id": "t-masreen-1",
+   "producerId": "c-masreen",
+   "productId": "p-ord",
+   "ar": "أسمنت المصريين 42.5",
+   "en": "Al Masreen Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-masreen-2",
+   "producerId": "c-masreen",
+   "productId": "p-ord",
+   "ar": "أسمنت السوهاجي 42.5",
+   "en": "Al Sohagy Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-masreen-3",
+   "producerId": "c-masreen",
+   "productId": "p-ord",
+   "ar": "أسمنت الأسيوطي 42.5",
+   "en": "Al Assiuty Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-masreen-4",
+   "producerId": "c-masreen",
+   "productId": "p-ord",
+   "ar": "أسمنت نسر الصعيد 42.5",
+   "en": "Nesr El Saeed Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-masreen-5",
+   "producerId": "c-masreen",
+   "productId": "p-res",
+   "ar": "أسمنت المصريين مقاوم",
+   "en": "Al Masreen Resistant Cement",
+   "grade": "CEM I",
+   "strength": null
+  },
+  {
+   "id": "t-medcom-aswan-1",
+   "producerId": "c-medcom-aswan",
+   "productId": "p-ord",
+   "ar": "أسمنت السد العالي 42.5",
+   "en": "High Dam Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-medcom-aswan-2",
+   "producerId": "c-medcom-aswan",
+   "productId": "p-ord",
+   "ar": "أسمنت أسوان 42.5",
+   "en": "Aswan Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-medcom-aswan-3",
+   "producerId": "c-medcom-aswan",
+   "productId": "p-ord",
+   "ar": "أسمنت ابو سمبل 42.5",
+   "en": "Abu Simbel Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-nahda-1",
+   "producerId": "c-nahda",
+   "productId": "p-ord",
+   "ar": "أسمنت النهضة 42.5",
+   "en": "Al Nahda Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-nahda-2",
+   "producerId": "c-nahda",
+   "productId": "p-poz",
+   "ar": "أسمنت الصخرة 42.5",
+   "en": "Al Sakhra Cement 42.5",
+   "grade": "CEM II",
+   "strength": 42.5
+  },
+  {
+   "id": "t-nahda-3",
+   "producerId": "c-nahda",
+   "productId": "p-res",
+   "ar": "أسمنت النهضة مقاوم",
+   "en": "Al Nahda Resistant Cement",
+   "grade": "CEM I",
+   "strength": null
+  },
+  {
+   "id": "t-wadi-el-nile-1",
+   "producerId": "c-wadi-el-nile",
+   "productId": "p-ord",
+   "ar": "أسمنت وادي النيل 42.5",
+   "en": "Wadi El Nile Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-wadi-el-nile-2",
+   "producerId": "c-wadi-el-nile",
+   "productId": "p-ord",
+   "ar": "أسمنت المصري 42.5",
+   "en": "Al Masry Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-south-valley-1",
+   "producerId": "c-south-valley",
+   "productId": "p-ord",
+   "ar": "أسمنت جنوب الوادي 42.5",
+   "en": "South Valley Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-south-valley-2",
+   "producerId": "c-south-valley",
+   "productId": "p-res",
+   "ar": "أسمنت جنوب الوادي مقاوم",
+   "en": "South Valley Resistant Cement",
+   "grade": "CEM I",
+   "strength": null
+  },
+  {
+   "id": "t-south-valley-3",
+   "producerId": "c-south-valley",
+   "productId": "p-mix",
+   "ar": "أسمنت جنوب الوادي تشطيبات 32.5",
+   "en": "South Valley Finishing Cement 32.5",
+   "grade": "",
+   "strength": 32.5
+  },
+  {
+   "id": "t-shoura-1",
+   "producerId": "c-shoura",
+   "productId": "p-ord",
+   "ar": "أسمنت الشوري 42.5",
+   "en": "Al Shoura Cement 42.5",
+   "grade": "CEM I",
+   "strength": 42.5
+  },
+  {
+   "id": "t-royal-minya-1",
+   "producerId": "c-royal-minya",
+   "productId": "p-mix",
+   "ar": "العمران 888",
+   "en": "Al Omran 888",
+   "grade": "",
+   "strength": null
+  },
+  {
+   "id": "t-cleopatra-1",
+   "producerId": "c-cleopatra",
+   "productId": "p-white",
+   "ar": "إعمار المنيا 42.5",
+   "en": "Emaar Minya 42.5",
+   "grade": "",
+   "strength": null
+  },
+  {
+   "id": "t-sinai-white-1",
+   "producerId": "c-sinai-white",
+   "productId": "p-white",
+   "ar": "سوبر سيناء 42.5",
+   "en": "Super Sinai 42.5",
+   "grade": "",
+   "strength": null
+  },
+  {
+   "id": "t-cleopatra-2",
+   "producerId": "c-cleopatra",
+   "productId": "p-white",
+   "ar": "إعمار المنيا 52.5",
+   "en": "Emaar Minya 52.5",
+   "grade": "",
+   "strength": null
+  },
+  {
+   "id": "t-royal-minya-2",
+   "producerId": "c-royal-minya",
+   "productId": "p-white",
+   "ar": "سوبر رويال",
+   "en": "Super Royal",
+   "grade": "",
+   "strength": null
+  },
+  {
+   "id": "t-royal-minya-3",
+   "producerId": "c-royal-minya",
+   "productId": "p-white",
+   "ar": "رويال العادة 52.5",
+   "en": "Royal Al Adda 52.5",
+   "grade": "",
+   "strength": null
+  },
+  {
+   "id": "t-sinai-white-2",
+   "producerId": "c-sinai-white",
+   "productId": "p-white",
+   "ar": "الفيروز 52.5",
+   "en": "Al Fayrouz 52.5",
+   "grade": "",
+   "strength": null
+  },
+  {
+   "id": "t-arish-4",
+   "producerId": "c-arish",
+   "productId": "p-mix",
+   "ar": "العسكري 32.5",
+   "en": "Al Askary 32.5",
+   "grade": "",
+   "strength": null
+  },
+  {
+   "id": "t-holcim-5",
+   "producerId": "c-holcim",
+   "productId": "p-rpz",
+   "ar": "قاهر البحار",
+   "en": "Qaher Al Bihar",
+   "grade": "CEM IV",
+   "strength": null
+  },
+  {
+   "id": "t-national-beni-suef-5",
+   "producerId": "c-national-beni-suef",
+   "productId": "p-mix",
+   "ar": "تشطيبات السهم",
+   "en": "Al Sahm Finishing",
+   "grade": "",
+   "strength": null
+  },
+  {
+   "id": "t-sinai-5",
+   "producerId": "c-sinai",
+   "productId": "p-mix",
+   "ar": "النخيل 22.5",
+   "en": "Al Nakhil 22.5",
+   "grade": "",
+   "strength": null
+  },
+  {
+   "id": "t-sinai-white-3",
+   "producerId": "c-sinai-white",
+   "productId": "p-white",
+   "ar": "سوبر سيناء 32.5",
+   "en": "Super Sinai 32.5",
+   "grade": "",
+   "strength": null
+  },
+  {
+   "id": "t-titan-alexandria-3",
+   "producerId": "c-titan-alexandria",
+   "productId": "p-poz",
+   "ar": "الماكس 42.5",
+   "en": "Al Max 42.5",
+   "grade": "CEM II",
+   "strength": null
+  },
+  {
+   "id": "t-titan-alexandria-4",
+   "producerId": "c-titan-alexandria",
+   "productId": "p-res",
+   "ar": "الماكس مقاوم",
+   "en": "Al Max Resistant",
+   "grade": "CEM I",
+   "strength": null
+  },
+  {
+   "id": "t-assiut-6",
+   "producerId": "c-assiut",
+   "productId": "p-poz",
+   "ar": "الصعيد 42.5",
+   "en": "El Saeed 42.5",
+   "grade": "CEM II",
+   "strength": null
+  }
+ ],
+ "availability": [
+  {
+   "tradeNameId": "t-south-valley-1",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-2",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-2",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-1",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-1",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-1",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arish-2",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-1",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-2",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-misr-beni-suef-2",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arish-1",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-1",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-3",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-2",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-2",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-3",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-2",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-3",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-south-valley-2",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-5",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-4",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-7",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-4",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-1",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-4",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-5",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-4",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-6",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-4",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-south-valley-3",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-7",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-5",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-4",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-1",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-1",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-2",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-2",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-3",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-2",
+   "governorateId": "g-cairo",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-south-valley-1",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-2",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-1",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arish-2",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-1",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-2",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-misr-beni-suef-2",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-1",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-3",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-2",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-2",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-3",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-south-valley-2",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-4",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-7",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-4",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-4",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-1",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-4",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-5",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-4",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-6",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-4",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-south-valley-3",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-7",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arish-4",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-5",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-4",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-1",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-1",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-2",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-2",
+   "governorateId": "g-giza",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-south-valley-1",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-2",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-1",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-1",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-1",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-1",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-1",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-1",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-2",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-misr-beni-suef-2",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-1",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-3",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-3",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-1",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-2",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-2",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-3",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-2",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-3",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-2",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-south-valley-2",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-5",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-4",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-7",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-5",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-4",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-1",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-4",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-5",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-6",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-4",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-south-valley-3",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-7",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-4",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-1",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-1",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-2",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-2",
+   "governorateId": "g-qalyubia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-1",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-1",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arish-2",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-3",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-3",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-4",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-1",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-2",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-2",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-2",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-2",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-3",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-5",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-4",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-7",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-5",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-1",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-4",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-5",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-4",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-5",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-7",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-1",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-1",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-2",
+   "governorateId": "g-menoufia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-south-valley-1",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-2",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-1",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-1",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-1",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arish-2",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-3",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-1",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-2",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-3",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-2",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-2",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-2",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-3",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-5",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-4",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-7",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-5",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-1",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-4",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-5",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-4",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-5",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-7",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-4",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-1",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-2",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-2",
+   "governorateId": "g-sharqia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-south-valley-1",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-2",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-1",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-1",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-1",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arish-2",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-1",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-misr-beni-suef-2",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arish-1",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-3",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-1",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-2",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-2",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-4",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-2",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-3",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-5",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-4",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-7",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-5",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-4",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-5",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-7",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-3",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-1",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-1",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-2",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-2",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-2",
+   "governorateId": "g-gharbia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-2",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-2",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-1",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-1",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arish-2",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-1",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arish-1",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-3",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-4",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-1",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-3",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-3",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-2",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-2",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-2",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-3",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-5",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-4",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-5",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-5",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-4",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-5",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-5",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-6",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-7",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-4",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-1",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-1",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-2",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-2",
+   "governorateId": "g-dakahlia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-2",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-2",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-1",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arish-2",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arish-1",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-3",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-1",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-3",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-3",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-2",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-3",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-5",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-5",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-4",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-5",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-7",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-3",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-1",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-2",
+   "governorateId": "g-damietta",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-shoura-1",
+   "governorateId": "g-port-said",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-2",
+   "governorateId": "g-port-said",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arish-2",
+   "governorateId": "g-port-said",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-3",
+   "governorateId": "g-port-said",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-3",
+   "governorateId": "g-port-said",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-5",
+   "governorateId": "g-port-said",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-5",
+   "governorateId": "g-port-said",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-4",
+   "governorateId": "g-port-said",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-1",
+   "governorateId": "g-port-said",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-2",
+   "governorateId": "g-port-said",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-2",
+   "governorateId": "g-ismailia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-ismailia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arish-2",
+   "governorateId": "g-ismailia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-3",
+   "governorateId": "g-ismailia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-1",
+   "governorateId": "g-ismailia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-3",
+   "governorateId": "g-ismailia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-5",
+   "governorateId": "g-ismailia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-5",
+   "governorateId": "g-ismailia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-4",
+   "governorateId": "g-ismailia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-7",
+   "governorateId": "g-ismailia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-3",
+   "governorateId": "g-ismailia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-2",
+   "governorateId": "g-ismailia",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-1",
+   "governorateId": "g-suez",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arish-2",
+   "governorateId": "g-suez",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-3",
+   "governorateId": "g-suez",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-1",
+   "governorateId": "g-suez",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-2",
+   "governorateId": "g-suez",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-5",
+   "governorateId": "g-suez",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-5",
+   "governorateId": "g-suez",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-7",
+   "governorateId": "g-suez",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-1",
+   "governorateId": "g-suez",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-3",
+   "governorateId": "g-suez",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-south-valley-1",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-2",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-1",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-1",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-1",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-3",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-3",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-1",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-titan-alexandria-3",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-2",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-2",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-1",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-titan-alexandria-4",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-2",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-3",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-4",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-5",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-4",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-6",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-7",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-1",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-2",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-2",
+   "governorateId": "g-beheira",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-2",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-1",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-1",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-1",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-1",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-3",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-2",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-2",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-3",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-4",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-5",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-4",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-holcim-4",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-5",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-6",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-7",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-3",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-1",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-1",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-2",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-2",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-3",
+   "governorateId": "g-kafr-el-sheikh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-2",
+   "governorateId": "g-alexandria",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-alexandria",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sewedy-1",
+   "governorateId": "g-alexandria",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-3",
+   "governorateId": "g-alexandria",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-titan-alexandria-3",
+   "governorateId": "g-alexandria",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-2",
+   "governorateId": "g-alexandria",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-2",
+   "governorateId": "g-alexandria",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-1",
+   "governorateId": "g-alexandria",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-titan-alexandria-4",
+   "governorateId": "g-alexandria",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-3",
+   "governorateId": "g-alexandria",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-5",
+   "governorateId": "g-alexandria",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-5",
+   "governorateId": "g-alexandria",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-6",
+   "governorateId": "g-alexandria",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-7",
+   "governorateId": "g-alexandria",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-1",
+   "governorateId": "g-alexandria",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-2",
+   "governorateId": "g-alexandria",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-2",
+   "governorateId": "g-alexandria",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-2",
+   "governorateId": "g-matrouh",
+   "areaId": "a-north-coast"
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-matrouh",
+   "areaId": "a-north-coast"
+  },
+  {
+   "tradeNameId": "t-medcom-aswan-2",
+   "governorateId": "g-matrouh",
+   "areaId": "a-north-coast"
+  },
+  {
+   "tradeNameId": "t-heidelberg-3",
+   "governorateId": "g-matrouh",
+   "areaId": "a-north-coast"
+  },
+  {
+   "tradeNameId": "t-amreyah-4",
+   "governorateId": "g-matrouh",
+   "areaId": "a-north-coast"
+  },
+  {
+   "tradeNameId": "t-amreyah-3",
+   "governorateId": "g-matrouh",
+   "areaId": "a-north-coast"
+  },
+  {
+   "tradeNameId": "t-titan-alexandria-3",
+   "governorateId": "g-matrouh",
+   "areaId": "a-north-coast"
+  },
+  {
+   "tradeNameId": "t-amreyah-2",
+   "governorateId": "g-matrouh",
+   "areaId": "a-north-coast"
+  },
+  {
+   "tradeNameId": "t-assiut-2",
+   "governorateId": "g-matrouh",
+   "areaId": "a-north-coast"
+  },
+  {
+   "tradeNameId": "t-titan-alexandria-4",
+   "governorateId": "g-matrouh",
+   "areaId": "a-north-coast"
+  },
+  {
+   "tradeNameId": "t-amreyah-5",
+   "governorateId": "g-matrouh",
+   "areaId": "a-north-coast"
+  },
+  {
+   "tradeNameId": "t-assiut-5",
+   "governorateId": "g-matrouh",
+   "areaId": "a-north-coast"
+  },
+  {
+   "tradeNameId": "t-amreyah-6",
+   "governorateId": "g-matrouh",
+   "areaId": "a-north-coast"
+  },
+  {
+   "tradeNameId": "t-heidelberg-7",
+   "governorateId": "g-matrouh",
+   "areaId": "a-north-coast"
+  },
+  {
+   "tradeNameId": "t-cleopatra-1",
+   "governorateId": "g-matrouh",
+   "areaId": "a-north-coast"
+  },
+  {
+   "tradeNameId": "t-sinai-white-1",
+   "governorateId": "g-matrouh",
+   "areaId": "a-north-coast"
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-2",
+   "governorateId": "g-matrouh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-matrouh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-arabian-3",
+   "governorateId": "g-matrouh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-3",
+   "governorateId": "g-matrouh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-4",
+   "governorateId": "g-matrouh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-3",
+   "governorateId": "g-matrouh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-2",
+   "governorateId": "g-matrouh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-titan-alexandria-3",
+   "governorateId": "g-matrouh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-2",
+   "governorateId": "g-matrouh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-1",
+   "governorateId": "g-matrouh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-5",
+   "governorateId": "g-matrouh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-amreyah-6",
+   "governorateId": "g-matrouh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-7",
+   "governorateId": "g-matrouh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-1",
+   "governorateId": "g-matrouh",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-south-valley-1",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-2",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-1",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-1",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-misr-beni-suef-2",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-4",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-titan-beni-suef-1",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-3",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-2",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-3",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-5",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-3",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-6",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-heidelberg-5",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-titan-beni-suef-2",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-1",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-white-1",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-2",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-2",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-3",
+   "governorateId": "g-fayoum",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-south-valley-1",
+   "governorateId": "g-beni-suef",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-2",
+   "governorateId": "g-beni-suef",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-beni-suef",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-misr-beni-suef-2",
+   "governorateId": "g-beni-suef",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-4",
+   "governorateId": "g-beni-suef",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-titan-beni-suef-1",
+   "governorateId": "g-beni-suef",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-1",
+   "governorateId": "g-beni-suef",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-6",
+   "governorateId": "g-beni-suef",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-titan-beni-suef-2",
+   "governorateId": "g-beni-suef",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-2",
+   "governorateId": "g-beni-suef",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-2",
+   "governorateId": "g-beni-suef",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-2",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-4",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-wadi-el-nile-2",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-1",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-1",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-titan-beni-suef-1",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-1",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-3",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-1",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-2",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-3",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-5",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-titan-beni-suef-2",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-minya-6",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-4",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-5",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-4",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-1",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-2",
+   "governorateId": "g-minya",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-3",
+   "governorateId": "g-assiut",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-assiut",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-1",
+   "governorateId": "g-assiut",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-1",
+   "governorateId": "g-assiut",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-1",
+   "governorateId": "g-assiut",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-3",
+   "governorateId": "g-assiut",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-3",
+   "governorateId": "g-assiut",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-3",
+   "governorateId": "g-assiut",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-4",
+   "governorateId": "g-assiut",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-5",
+   "governorateId": "g-assiut",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-2",
+   "governorateId": "g-assiut",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-2",
+   "governorateId": "g-assiut",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-3",
+   "governorateId": "g-assiut",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-nahda-1",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-2",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-2",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-1",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-1",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-2",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-qena-3",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-1",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-3",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-2",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-3",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-nahda-3",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-5",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-national-beni-suef-3",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-qena-4",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-4",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-5",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-2",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-2",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-3",
+   "governorateId": "g-sohag",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-nahda-1",
+   "governorateId": "g-qena",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-1",
+   "governorateId": "g-qena",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-1",
+   "governorateId": "g-qena",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-1",
+   "governorateId": "g-qena",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-2",
+   "governorateId": "g-qena",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-qena-1",
+   "governorateId": "g-qena",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-3",
+   "governorateId": "g-qena",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-nahda-3",
+   "governorateId": "g-qena",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-5",
+   "governorateId": "g-qena",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-qena-4",
+   "governorateId": "g-qena",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-4",
+   "governorateId": "g-qena",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-5",
+   "governorateId": "g-qena",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-nahda-1",
+   "governorateId": "g-luxor",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-medcom-aswan-2",
+   "governorateId": "g-luxor",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-1",
+   "governorateId": "g-luxor",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-1",
+   "governorateId": "g-luxor",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-3",
+   "governorateId": "g-luxor",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-2",
+   "governorateId": "g-luxor",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-qena-1",
+   "governorateId": "g-luxor",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-nahda-3",
+   "governorateId": "g-luxor",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-5",
+   "governorateId": "g-luxor",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-qena-4",
+   "governorateId": "g-luxor",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-4",
+   "governorateId": "g-luxor",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-4",
+   "governorateId": "g-luxor",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-nahda-1",
+   "governorateId": "g-aswan",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-medcom-aswan-1",
+   "governorateId": "g-aswan",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-medcom-aswan-3",
+   "governorateId": "g-aswan",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-1",
+   "governorateId": "g-aswan",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-medcom-aswan-2",
+   "governorateId": "g-aswan",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-1",
+   "governorateId": "g-aswan",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-2",
+   "governorateId": "g-aswan",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-6",
+   "governorateId": "g-aswan",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-qena-2",
+   "governorateId": "g-aswan",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-1",
+   "governorateId": "g-aswan",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-3",
+   "governorateId": "g-aswan",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-5",
+   "governorateId": "g-aswan",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-qena-4",
+   "governorateId": "g-aswan",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-5",
+   "governorateId": "g-aswan",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-tamir-4",
+   "governorateId": "g-aswan",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-royal-minya-2",
+   "governorateId": "g-aswan",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-nahda-1",
+   "governorateId": "g-red-sea",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-medcom-aswan-2",
+   "governorateId": "g-red-sea",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-1",
+   "governorateId": "g-red-sea",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-nahda-2",
+   "governorateId": "g-red-sea",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-qena-2",
+   "governorateId": "g-red-sea",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-3",
+   "governorateId": "g-red-sea",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-2",
+   "governorateId": "g-red-sea",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-5",
+   "governorateId": "g-red-sea",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-qena-4",
+   "governorateId": "g-red-sea",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-5",
+   "governorateId": "g-red-sea",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-cleopatra-1",
+   "governorateId": "g-red-sea",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-medcom-aswan-2",
+   "governorateId": "g-new-valley",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-1",
+   "governorateId": "g-new-valley",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-qena-2",
+   "governorateId": "g-new-valley",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-assiut-2",
+   "governorateId": "g-new-valley",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-masreen-5",
+   "governorateId": "g-new-valley",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-asec-qena-4",
+   "governorateId": "g-new-valley",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-1",
+   "governorateId": "g-north-sinai",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-2",
+   "governorateId": "g-north-sinai",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-1",
+   "governorateId": "g-south-sinai",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-2",
+   "governorateId": "g-south-sinai",
+   "areaId": null
+  },
+  {
+   "tradeNameId": "t-sinai-3",
+   "governorateId": "g-south-sinai",
+   "areaId": null
+  }
+ ]
+}

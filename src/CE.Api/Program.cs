@@ -60,6 +60,7 @@ builder.Services.AddRateLimiter(o =>
 
 var app = builder.Build();
 StartupChecks.Run(app); // production refuses to start with dev keys, open Mongo or wildcard hosts
+if (args.FirstOrDefault() == "import-catalog") return CatalogImport.Run(db, app.Configuration, app.Environment, args); // one-off data import, then exit
 if (app.Environment.IsDevelopment())
 {
     Seed.Run(db);
@@ -92,4 +93,7 @@ app.MapAdminMoreReports();
 app.MapAdminAnalytics();
 app.MapAdminMembers();
 app.MapMember();
+MapEndpoints.Map(app.MapGroup("/api/member/map"), b => b.NeedMember(premium: true)); // paid members
+MapEndpoints.Map(app.MapGroup("/api/admin/map"), b => b.Need("map"));                // admin dashboard
 app.Run();
+return 0;
