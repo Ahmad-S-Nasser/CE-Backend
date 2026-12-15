@@ -80,7 +80,8 @@ public static class MapEndpoints
                     var here = locs.Where(l => l.G == gv.Id).ToList(); var ids = here.Select(l => l.T).Distinct().ToList();
                     var pr = ids.Select(t => prices.GetValueOrDefault((t, gv.Id))).Where(p => p is not null).Select(p => p!).ToList();
                     return new { id = gv.Id, iso = gv.Iso, slug = gv.Slug, name = N(gv.Name, lang), producers = ids.Select(t => tns[t].ProducerId).Distinct().Count(), brands = ids.Count, priced = pr.Count,
-                        avg = pr.Count == 0 ? (decimal?)null : Math.Round(pr.Average(p => p.Avg), 0), areas = areas.Count(a => a.GovernorateId == gv.Id) };
+                        avg = pr.Count == 0 ? (decimal?)null : Math.Round(pr.Average(p => p.Avg), 0), areas = areas.Count(a => a.GovernorateId == gv.Id),
+                        list = ids.Select(t => tns[t].ProducerId).Distinct().Select(i => producers[i]).OrderBy(p => p.Name.Ar).Select(p => new { id = p.Id, name = N(p.Name, lang), logo = p.LogoUrl }) };
                 }),
             };
         }));
