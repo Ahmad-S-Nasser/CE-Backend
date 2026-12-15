@@ -58,10 +58,19 @@ public static class ContentEndpoints
         g.MapGet("/jobs", (IMongoDatabase db, string lang = "ar") =>
             db.GetCollection<Job>("jobs").Find(j => j.Active).SortByDescending(j => j.PostedAt).ToList().Select(j => new { j.Slug, j.Location, j.PostedAt, title = L(j.Title, lang), description = L(j.Description, lang) }));
 
-        g.MapGet("/producers/{slug}", (ICatalog c, string slug, string lang = "ar") =>
+        g.MapGet("/producers/{slug}", (ICatalog c, IMongoDatabase db, string slug, string lang = "ar") =>
         {
             var p = c.Producers.FirstOrDefault(x => x.Slug == slug && x.Active);
-            return p is null ? Results.NotFound() : Results.Ok(new { p.Slug, p.LogoUrl, name = L(p.Name, lang) });
+            if (p is null) return Results.NotFound();
+            var tns = c.TradeNames.Where(t => t.ProducerId == p.Id && t.Active).ToList();
+            var ids = tns.Select(t => t.Id).ToList();
+            var where = db.GetCollection<Availability>("availability").Find(a => ids.Contains(a.TradeNameId)).ToList().Select(a => a.GovernorateId).ToHashSet();
+            return Results.Ok(new
+            {
+                p.Slug, p.LogoUrl, name = L(p.Name, lang), about = L(p.About, lang),
+                products = tns.Select(t => new { id = t.Id, name = L(t.Name, lang), product = L(c.Products.FirstOrDefault(x => x.Id == t.ProductId)?.Name ?? new Localized("", ""), lang), t.Grade, t.Strength }),
+                governorates = c.Governorates.Where(g => g.Active && where.Contains(g.Id)).Select(g => new { g.Slug, name = L(g.Name, lang) }),
+            });
         });
         g.MapGet("/products/{slug}", (ICatalog c, string slug, string lang = "ar") =>
         {

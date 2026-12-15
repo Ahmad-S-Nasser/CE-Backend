@@ -82,7 +82,7 @@ public static class ContentAdmin
         foreach (var cat in new[] { "producerCategories", "partnerCategories" })
             Crud<NewsCategory>(g, cat, cat, cat, x => x.Id, (x, i) => x.Id = i, x => Both(x.Name, 100), onCreate: (x, db) => x.Slug = $"{Slugify(x.Name.En, "cat")}-{Short()}", onUpdate: (x, old) => x.Slug = old.Slug);
         Crud<Producer>(g, "producers", "producers", "producers", x => x.Id, (x, i) => x.Id = i,
-            x => Both(x.Name, 120) ?? Url(x.LogoUrl), onCreate: (x, db) => x.Slug = $"{Slugify(x.Name.En, "producer")}-{Short()}", onUpdate: (x, old) => x.Slug = old.Slug,
+            x => Both(x.Name, 120) ?? Url(x.LogoUrl) ?? Both(x.About, 40_000, false), onCreate: (x, db) => { x.Slug = $"{Slugify(x.Name.En, "producer")}-{Short()}"; x.About = Rich.Clean(x.About); }, onUpdate: (x, old) => { x.Slug = old.Slug; x.About = Rich.Clean(x.About); },
             order: l => l.OrderBy(p => p.Name.Ar), invalidate: true);
         Crud<Partner>(g, "partners", "partners", "partners", x => x.Id, (x, i) => x.Id = i,
             x => Both(x.Name, 120) ?? Url(x.Logo) ?? Url(x.Url), onCreate: (x, db) => x.Slug = $"{Slugify(x.Name.En, "partner")}-{Short()}", onUpdate: (x, old) => x.Slug = old.Slug);
