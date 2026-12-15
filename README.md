@@ -45,6 +45,7 @@ MongoDB auth/TLS/network limits/backups (infrastructure), email verification and
 - `data/catalog/` holds the real producers, products, trade names, governorates and where each brand is sold (built from `companies and products.xlsx` by `tools/catalog/build-catalog.js`; logos converted with `convert-logos.ps1`). The file has **no prices**.
 - Load it: `dotnet run --no-build -- import-catalog` (dry run) then `... import-catalog --replace`. `--replace` **drops** categories, products, producers, trade names, governorates, areas, prices, availability and alerts first.
 - Map API: `/api/member/map/{overview,region,producer/{id}}` (active subscription required) and `/api/admin/map/*` (permission `map`). A brand shows in a governorate/area when it is in `availability` or has a price row there.
+- Availability editor: Admin > أماكن التوفر (`/api/admin/availability`, permission `availability`; `manage` to save). Edited per governorate or per area; names that already have a price there show as "له أسعار" and stay on. Every save is audit-logged (`availability.set`).
 - Map outlines: geoBoundaries ADM1 (CC BY 4.0), converted by the front end's `scripts/build-egypt-map.mjs`.
 
 ## Reports
