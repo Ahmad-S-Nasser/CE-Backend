@@ -212,7 +212,7 @@ public static class AccessEndpoints
             var doc = make("", r);
             db.GetCollection<TDoc>(collection).InsertOne(doc); cat.Invalidate();
             http.RequestServices.GetRequiredService<Access>().Audit(u, $"{route}.create", route, null, r.Name.Ar);
-            return Results.Ok();
+            return Results.Ok(new { id = typeof(TDoc).GetProperty("Id")?.GetValue(doc) as string });
         }).Need(resource, "manage");
 
         g.MapPut($"/{route}/{{id}}", (HttpContext http, IMongoDatabase db, ICatalog cat, string id, NamedRequest r) =>

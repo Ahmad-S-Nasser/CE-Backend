@@ -17,7 +17,7 @@ public static class AvailabilityAdmin
         g.MapGet("/lookups", (IMongoDatabase db) => new
         {
             governorates = db.GetCollection<Governorate>("governorates").Find(_ => true).ToList().Select(x => new { id = x.Id, name = x.Name }),
-            areas = db.GetCollection<Area>("areas").Find(_ => true).ToList().Select(x => new { id = x.Id, governorateId = x.GovernorateId, name = x.Name }),
+            areas = db.GetCollection<Area>("areas").Find(_ => true).ToList().Select(x => new { id = x.Id, governorateId = x.GovernorateId, name = x.Name, active = x.Active }),
             producers = db.GetCollection<Producer>("producers").Find(_ => true).ToList().Select(x => new { id = x.Id, name = x.Name, logoUrl = x.LogoUrl }),
             products = db.GetCollection<Product>("products").Find(_ => true).ToList().Select(x => new { id = x.Id, name = x.Name }),
         }).Need("availability");
