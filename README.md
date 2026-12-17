@@ -46,6 +46,7 @@ MongoDB auth/TLS/network limits/backups (infrastructure), email verification and
 - Load it: `dotnet run --no-build -- import-catalog` (dry run) then `... import-catalog --replace`. `--replace` **drops** categories, products, producers, trade names, governorates, areas, prices, availability and alerts first.
 - Map API: `/api/member/map/{overview,region,producer/{id}}` (active subscription required) and `/api/admin/map/*` (permission `map`). A brand shows in a governorate/area when it is in `availability` or has a price row there.
 - Availability editor: Admin > أماكن التوفر (`/api/admin/availability`, permission `availability`; `manage` to save). Edited per governorate or per area; names that already have a price there show as "له أسعار" and stay on. Every save is audit-logged (`availability.set`).
+- One-by-one editing: Admin > منتجات الشركات (`/api/admin/trade-names`): add/edit a company's product (`products` manage), set where it is sold (`availability` manage), stop/reactivate, delete only if it never had a price (`products` delete). Note `import-catalog --replace` overwrites all such edits.
 - Map outlines: geoBoundaries ADM1 (CC BY 4.0), converted by the front end's `scripts/build-egypt-map.mjs`.
 
 ## Reports

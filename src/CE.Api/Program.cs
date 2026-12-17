@@ -91,6 +91,7 @@ app.MapAdminContent();
 app.MapAdminReports();
 app.MapAdminMoreReports();
 app.MapAdminAvailability();
+app.MapAdminTradeNames();
 app.MapAdminAnalytics();
 app.MapAdminMembers();
 app.MapMember();
